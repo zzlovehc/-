@@ -1,0 +1,168 @@
+{
+  "datasource": "xinxuan",
+  "database": "rzstar_ts_core",
+  "table": "ele_shop_authorize",
+  "columns": [
+    {
+      "name": "id",
+      "type": "bigint(20)",
+      "nullable": false,
+      "default": null,
+      "key": "PRI",
+      "comment": null
+    },
+    {
+      "name": "company_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "门店id"
+    },
+    {
+      "name": "token",
+      "type": "varchar(64)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "饿了么门店token"
+    },
+    {
+      "name": "refresh_token",
+      "type": "varchar(64)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "饿了么门店refresh_token"
+    },
+    {
+      "name": "effective_date",
+      "type": "datetime",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "token有效的起始日期"
+    },
+    {
+      "name": "invalid_date",
+      "type": "datetime",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "token失效日期"
+    },
+    {
+      "name": "shop_id",
+      "type": "bigint(20)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "饿了么店铺id"
+    },
+    {
+      "name": "shop_name",
+      "type": "varchar(256)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "饿了么店铺名称"
+    },
+    {
+      "name": "if_open",
+      "type": "tinyint(1)",
+      "nullable": false,
+      "default": "1",
+      "key": null,
+      "comment": "饿了么店铺是否开店"
+    },
+    {
+      "name": "wdt_id",
+      "type": "varchar(1000)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "旺店通店铺id，多个时用逗号\",\"拼接"
+    },
+    {
+      "name": "create_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "创建人ID"
+    },
+    {
+      "name": "create_name",
+      "type": "varchar(64)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "创建人"
+    },
+    {
+      "name": "create_date",
+      "type": "datetime",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "创建时间"
+    },
+    {
+      "name": "modify_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "修改人ID"
+    },
+    {
+      "name": "modify_name",
+      "type": "varchar(64)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "修改人"
+    },
+    {
+      "name": "modify_date",
+      "type": "datetime",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "修改时间"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "品牌商ID"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "分库标识"
+    },
+    {
+      "name": "platform_store_id",
+      "type": "varchar(1000)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "平台店铺ID，多个时用逗号\",\"拼接"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "id"
+      ]
+    }
+  ]
+}

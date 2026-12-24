@@ -1,0 +1,216 @@
+{
+  "datasource": "aijia",
+  "database": "rz_ts_core",
+  "table": "aijia_store_management",
+  "columns": [
+    {
+      "name": "id",
+      "type": "bigint(20)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "platform_id",
+      "type": "bigint(20)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "平台id"
+    },
+    {
+      "name": "platform_name",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "平台名称"
+    },
+    {
+      "name": "store_id",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "平台店铺id"
+    },
+    {
+      "name": "store_name",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "店铺名称"
+    },
+    {
+      "name": "store_code",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "店铺编码，来源：获取店铺列表接口，/dock/douyin/openapi/shop/getStoreList"
+    },
+    {
+      "name": "is_main_store",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否主店，0-分店，1-主店"
+    },
+    {
+      "name": "main_store_id",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "主店id，对于小时达(连锁店)，总店铺id的店铺id为主店(org_shop_id?);对于次日达(一店多仓)店id(shop id)为主店，其他为分仓ID(warehouse id)即为【爱家中台】-【店铺管理】的店铺id"
+    },
+    {
+      "name": "state",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "对应平台的营业状态"
+    },
+    {
+      "name": "bound_time",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "绑定时间"
+    },
+    {
+      "name": "create_time",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建时间，来源于对接的平台。"
+    },
+    {
+      "name": "expiration_time",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "授权到期时间"
+    },
+    {
+      "name": "is_xinxuan",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "0-否，1-是，心选品牌:中台自有业务字段，创建时，默认保存为:否"
+    },
+    {
+      "name": "auto_capture_order",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "0-否，1-是，自动抓单:中台自有业务字段，创建时，默认保存为:否"
+    },
+    {
+      "name": "auto_split_order",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "0-否，1-是，自动拆单:中台自有业务字段，创建时，默认保存为:否"
+    },
+    {
+      "name": "match_code",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "0-否，1-是，匹配商家编码:中台自有业务字段，创建时，默认保存为:否"
+    },
+    {
+      "name": "saas_group_id",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "saas的品牌id"
+    },
+    {
+      "name": "create_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建时间"
+    },
+    {
+      "name": "create_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建人标识"
+    },
+    {
+      "name": "create_name",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建人"
+    },
+    {
+      "name": "modify_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改时间"
+    },
+    {
+      "name": "modify_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改人标识"
+    },
+    {
+      "name": "modify_name",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改人"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "所蜃品牌标识"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "分库标识"
+    },
+    {
+      "name": "sys_change_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": "最后修改时间"
+    }
+  ],
+  "indexes": []
+}

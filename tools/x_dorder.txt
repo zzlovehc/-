@@ -1,0 +1,1338 @@
+{
+  "datasource": "xinxuan",
+  "database": "rzstar_ts_core",
+  "table": "dorder",
+  "columns": [
+    {
+      "name": "ID",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": null
+    },
+    {
+      "name": "version",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "版本号"
+    },
+    {
+      "name": "OrderNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "订单号"
+    },
+    {
+      "name": "PayStatus",
+      "type": "varchar(2)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "支付状态编码：NP(\"未收银\"),BP(\"部分收银\"),YP(\"已收银\"),NR(\"待退款\"),YR(\"已退款\")"
+    },
+    {
+      "name": "PayStatusName",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "支付状态：NP(\"未收银\"),BP(\"部分收银\"),YP(\"已收银\"),NR(\"待退款\"),YR(\"已退款\")"
+    },
+    {
+      "name": "OrderStatus",
+      "type": "varchar(2)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "订单状态编码: NA(\"待受理\"),YR(\"已拒绝\"),YC(\"已取消\"),NP(\"等待付款\"),AR(\"申请退款\"),NT(\"待提货\"),YT(\"已提货\"),BT(\"部分提货\"),ND(\"待配送\"),BD(\"部分配送\"),YD(\"已配送\"),YF(\"已完成\"),"
+    },
+    {
+      "name": "OrderStatusName",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "订单状态编码: NA(\"待受理\"),YR(\"已拒绝\"),YC(\"已取消\"),NP(\"等待付款\"),AR(\"申请退款\"),NT(\"待提货\"),YT(\"已提货\"),BT(\"部分提货\"),ND(\"待配送\"),BD(\"部分配送\"),YD(\"已配送\"),YF(\"已完成\"),"
+    },
+    {
+      "name": "TotalQuantity",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "总商品数量"
+    },
+    {
+      "name": "TotalMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "总金额"
+    },
+    {
+      "name": "CouponMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "优惠券金额"
+    },
+    {
+      "name": "DiscountMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "折扣金额"
+    },
+    {
+      "name": "PreferentialMoney",
+      "type": "decimal(19,2)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "优惠金额"
+    },
+    {
+      "name": "MDiscountMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "会员优惠金额"
+    },
+    {
+      "name": "EarnestMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "IsEarnest",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "ExpressFee",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "运费"
+    },
+    {
+      "name": "DeliveryType",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "提货配送方式编码"
+    },
+    {
+      "name": "DeliveryExpressType",
+      "type": "tinyint(4)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "快递配送方式 0默认快递配送 1同城配送"
+    },
+    {
+      "name": "DeliveryDate",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "提货配送时间"
+    },
+    {
+      "name": "DeliveryStatus",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "提货配送状态"
+    },
+    {
+      "name": "InstallType",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "InstallDate",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "InstallStatus",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "ItemTypes",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品描述"
+    },
+    {
+      "name": "MemberID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "关联会员表smember 会员id"
+    },
+    {
+      "name": "MemberName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "会员名称"
+    },
+    {
+      "name": "GroupID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "品牌商ID，与品牌商表sysgroup表关联"
+    },
+    {
+      "name": "CompanyID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "门店商户ID，与商户表syscompany相关联"
+    },
+    {
+      "name": "CompanyName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店商户名称"
+    },
+    {
+      "name": "UserID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "服务导购id"
+    },
+    {
+      "name": "UserName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "服务导购名称"
+    },
+    {
+      "name": "CreateDate",
+      "type": "datetime",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "创建时间"
+    },
+    {
+      "name": "CreateID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建人ID"
+    },
+    {
+      "name": "CreateName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建人名称"
+    },
+    {
+      "name": "ModifiedID",
+      "type": "varchar(38)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改人id"
+    },
+    {
+      "name": "ModifiedName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "修改人名称"
+    },
+    {
+      "name": "ModifiedDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改时间"
+    },
+    {
+      "name": "Source",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "制单人"
+    },
+    {
+      "name": "StockStatus",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "是否增减库存: Y - 是, 0 - 否"
+    },
+    {
+      "name": "StockStatusName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "IsComment",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "是否已评价: 1 - 是,0 - 否"
+    },
+    {
+      "name": "WhsID",
+      "type": "varchar(38)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "关联仓库表mwhs 仓库id"
+    },
+    {
+      "name": "Remark",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "备注"
+    },
+    {
+      "name": "DeliveryTypeName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "提货配送方式名称"
+    },
+    {
+      "name": "TakeDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "提货时间"
+    },
+    {
+      "name": "AcceptRemark",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "受理备注"
+    },
+    {
+      "name": "AcceptDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "受理时间"
+    },
+    {
+      "name": "PayType",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "支付方式编码"
+    },
+    {
+      "name": "PayTypeName",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "支付方式名称"
+    },
+    {
+      "name": "RealMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "实付金额"
+    },
+    {
+      "name": "IsAddTask",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否传输sap: -1 -设置不需要下传SAP, 0 - 未传, 1 - 已传"
+    },
+    {
+      "name": "CancelID",
+      "type": "varchar(38)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "取消人id"
+    },
+    {
+      "name": "CancelName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "取消人"
+    },
+    {
+      "name": "CancelReason",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "取消原因"
+    },
+    {
+      "name": "CancelRemark",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "取消备注"
+    },
+    {
+      "name": "CancelDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "取消时间"
+    },
+    {
+      "name": "MemberIntegral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "赠送会员积分"
+    },
+    {
+      "name": "PlanID",
+      "type": "varchar(38)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "促销id"
+    },
+    {
+      "name": "PlanTitle",
+      "type": "varchar(500)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "促销标题"
+    },
+    {
+      "name": "SPType",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "规则类型编码， 取值：buyGive(\"满赠\"),buyDown(\"满减\"),buyDiscount(\"满折\"),buyAddPrice(\"加价购\"), buySecond(\"N件折\"),buyExempt(\"满免\"),buySpecial(\"特价\"),buyMember(\"会员优惠\"),  buySuit(\"套餐\"),orderGive(\"整单满赠\"),orderDown(\"整单满减\"),orderDiscount(\"整单满折\"),orderAddPrice(\"整单加价购\"),lineDiscount(\"优惠\")"
+    },
+    {
+      "name": "SPTypeName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "规则类型名称， 取值：buyGive(\"满赠\"),buyDown(\"满减\"),buyDiscount(\"满折\"),buyAddPrice(\"加价购\"), buySecond(\"N件折\"),buyExempt(\"满免\"),buySpecial(\"特价\"),buyMember(\"会员优惠\"),  buySuit(\"套餐\"),orderGive(\"整单满赠\"),orderDown(\"整单满减\"),orderDiscount(\"整单满折\"),orderAddPrice(\"整单加价购\"),lineDiscount(\"优惠\");"
+    },
+    {
+      "name": "DocType",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "单据类型编码: Booking(\"预售\"),Retail(\"零售\"),Wx(\"商城销售\"),Integral(\"积分兑换\"),CreditSale(\"赊销\")"
+    },
+    {
+      "name": "order_doc_type",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "订单类型"
+    },
+    {
+      "name": "DocTypeName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "单据类型名称: Booking(\"预售\"),Retail(\"零售\"),Wx(\"商城销售\"),Integral(\"积分兑换\"),CreditSale(\"赊销\")"
+    },
+    {
+      "name": "order_doc_type_name",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "订单类型"
+    },
+    {
+      "name": "AcceptID",
+      "type": "varchar(38)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "受理人id"
+    },
+    {
+      "name": "AcceptName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "受理人"
+    },
+    {
+      "name": "RefuseID",
+      "type": "varchar(38)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "拒绝受理人id"
+    },
+    {
+      "name": "RefuseName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "拒绝受理人"
+    },
+    {
+      "name": "RefuseRemark",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "拒绝受理备注"
+    },
+    {
+      "name": "RefuseDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "拒绝受理时间"
+    },
+    {
+      "name": "TotalIntegral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "积分兑换使用积分"
+    },
+    {
+      "name": "TakeExpiryDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "预售 - 提货有效期"
+    },
+    {
+      "name": "IsServiceOrder",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否是服务商品订单 0 - 部分商品不是服务商品 ，1 - 全部商品都是服务商品 ，2 - 商品全部不是服务商品"
+    },
+    {
+      "name": "DeductIntegral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "已抵扣积分"
+    },
+    {
+      "name": "DeductMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "已抵扣金额"
+    },
+    {
+      "name": "PendID",
+      "type": "varchar(800)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "挂单id"
+    },
+    {
+      "name": "SourceNo",
+      "type": "varchar(128)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "来源单号"
+    },
+    {
+      "name": "CashierID",
+      "type": "varchar(38)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "收银人id"
+    },
+    {
+      "name": "CashierName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "收银人"
+    },
+    {
+      "name": "CashierDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "收银时间"
+    },
+    {
+      "name": "OrderIntegral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单赠送积分"
+    },
+    {
+      "name": "PaidMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "已付金额"
+    },
+    {
+      "name": "BillDay",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "赊销 - 账期"
+    },
+    {
+      "name": "RefundApplyDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "退货时间"
+    },
+    {
+      "name": "RefundApplyReason",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "退货原因"
+    },
+    {
+      "name": "RefundApplyRemark",
+      "type": "varchar(500)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "退货备注"
+    },
+    {
+      "name": "RefundApplyStatus",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "退货状态编码 :NA(\"未申请\"),IA(\"申请中\"),YA(\"已受理\"),YR(\"已拒绝\")"
+    },
+    {
+      "name": "RefundApplyStatusName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "退货状态名称 :NA(\"未申请\"),IA(\"申请中\"),YA(\"已受理\"),YR(\"已拒绝\")"
+    },
+    {
+      "name": "RefundAcceptRemark",
+      "type": "varchar(500)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "受理退款备注"
+    },
+    {
+      "name": "RefundAcceptID",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "受理退款人id"
+    },
+    {
+      "name": "RefundAcceptName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "受理退款人"
+    },
+    {
+      "name": "RefundAcceptDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "受理退款时间"
+    },
+    {
+      "name": "LabelMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "标签金额"
+    },
+    {
+      "name": "TakeTimeQuantums",
+      "type": "varchar(30)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "提货时间段"
+    },
+    {
+      "name": "TakeCardNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "餐牌号或桌号"
+    },
+    {
+      "name": "TakeType",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "取单类型"
+    },
+    {
+      "name": "ExtValue",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "用途一：标识是否已传输第三方系统科传（青岛丽驰）、用途二：标识是否小程序点餐订单（走零售流程）"
+    },
+    {
+      "name": "IsMeal",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否出餐: 1 - 是, 0  - 否"
+    },
+    {
+      "name": "MealDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "出餐时间"
+    },
+    {
+      "name": "sESField01",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否修改过订单创建时间 1 - 已修改"
+    },
+    {
+      "name": "sESField02",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改创建时间-修改人"
+    },
+    {
+      "name": "sESField03",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改创建时间-修改时间"
+    },
+    {
+      "name": "ThMerchantPrice",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商户实收金额"
+    },
+    {
+      "name": "ThCommission",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "第三方平台佣金（百度、美团、饿了么）"
+    },
+    {
+      "name": "ThMealFee",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "餐盒费"
+    },
+    {
+      "name": "ThMerchantBearPrice",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "第三方平台订单 优惠活动 商家承担金额"
+    },
+    {
+      "name": "ThThirdPlatformBearPrice",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "第三方平台订单 优惠活动 第三方平台承担金额 "
+    },
+    {
+      "name": "ThProductPrice",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "第三方系统商品总计"
+    },
+    {
+      "name": "MemberCardNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "会员卡号"
+    },
+    {
+      "name": "MemberPhone",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "会员手机号"
+    },
+    {
+      "name": "MaLing",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "抹零金额"
+    },
+    {
+      "name": "IfmType",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "消息推送类型"
+    },
+    {
+      "name": "exclusive_user_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "专属导购标识"
+    },
+    {
+      "name": "exclusive_user_name",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "专属导购名称"
+    },
+    {
+      "name": "is_verification",
+      "type": "tinyint(3) unsigned",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否已验证"
+    },
+    {
+      "name": "payMsg",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "PayEerrorMsg",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "支付失败信息"
+    },
+    {
+      "name": "PostingDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "过账时间"
+    },
+    {
+      "name": "OpenSeperate",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "开启分单 1是0否"
+    },
+    {
+      "name": "SeperateStatusCode",
+      "type": "varchar(10)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "分单状态编码"
+    },
+    {
+      "name": "SeperateStatusName",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "分单状态描述"
+    },
+    {
+      "name": "SeperateChild",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否为子单 1是0否"
+    },
+    {
+      "name": "SeperateSourceID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": "MUL",
+      "comment": "分单来源ID"
+    },
+    {
+      "name": "SeperateSourceNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "分单来源单号"
+    },
+    {
+      "name": "SeperateErrorMsg",
+      "type": "varchar(800)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "派单异常"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": "品牌ID，与sysgroup表关联"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "分库标识"
+    },
+    {
+      "name": "cancel_time",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "未受理自动取消订单的时间"
+    },
+    {
+      "name": "activity_type",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "活动类型订单 1团购订单 2秒杀订单"
+    },
+    {
+      "name": "accounting_money",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": "0.00",
+      "key": null,
+      "comment": "内部核算金额"
+    },
+    {
+      "name": "TotalUnitQty",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位商品总数量"
+    },
+    {
+      "name": "business_type",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "业务类型 meal订餐"
+    },
+    {
+      "name": "entity_card_discount",
+      "type": "decimal(8,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "实体卡优惠"
+    },
+    {
+      "name": "meal_way",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "取餐方式0自取 1外送"
+    },
+    {
+      "name": "meal_receipt",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "点餐签收时间"
+    },
+    {
+      "name": "company_address",
+      "type": "varchar(400)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "门店地址"
+    },
+    {
+      "name": "take_type_alias",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "取餐方式别名"
+    },
+    {
+      "name": "meal_take_code",
+      "type": "bigint(20)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "取餐码"
+    },
+    {
+      "name": "take_way",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "用餐方式 0点餐1打包"
+    },
+    {
+      "name": "onoff_line",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "线上线下标识 1线上0线下"
+    },
+    {
+      "name": "refund_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "退货退款金额"
+    },
+    {
+      "name": "sys_change_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": "最后修改时间"
+    },
+    {
+      "name": "promotion_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单促销金额"
+    },
+    {
+      "name": "product_promotion_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品促销优惠金额"
+    },
+    {
+      "name": "product_coupon_money",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品优惠券优惠金额"
+    },
+    {
+      "name": "product_custom_discount_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品自定义折扣优惠金额"
+    },
+    {
+      "name": "product_total_money",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品合计金额(商品行totalMoney的合计值)"
+    },
+    {
+      "name": "consume_guide_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "消费导购id"
+    },
+    {
+      "name": "consume_guide_name",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "消费导购名称"
+    },
+    {
+      "name": "out_sys_name",
+      "type": "varchar(30)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "外部系统名称"
+    },
+    {
+      "name": "out_order_no",
+      "type": "varchar(64)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "外部系统单号"
+    },
+    {
+      "name": "retail_stock_lock_enable",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否锁定库存"
+    },
+    {
+      "name": "upload_file_urls",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "上传的附件"
+    },
+    {
+      "name": "mitem_type",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "testAddCol",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "logistics_tracking_number",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "物流单号"
+    },
+    {
+      "name": "order_source_platform_id",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "平台ID（shop_id）"
+    },
+    {
+      "name": "logistics_company_code",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "物流公司代码（logistics_code）"
+    },
+    {
+      "name": "logistics_company_name",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "物流公司名称"
+    },
+    {
+      "name": "source_order_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单来源时间"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "ID",
+        "group_id"
+      ]
+    },
+    {
+      "name": "idx_orderno_group_id",
+      "unique": false,
+      "columns": [
+        "OrderNo",
+        "group_id"
+      ]
+    },
+    {
+      "name": "idx_SourceNo",
+      "unique": false,
+      "columns": [
+        "SourceNo"
+      ]
+    },
+    {
+      "name": "idx_SeperateSourceID_group_id_OrderStatus",
+      "unique": false,
+      "columns": [
+        "SeperateSourceID",
+        "group_id",
+        "OrderStatus"
+      ]
+    },
+    {
+      "name": "idx_dorder_composite",
+      "unique": false,
+      "columns": [
+        "MemberID",
+        "group_id",
+        "PayStatus"
+      ]
+    }
+  ]
+}

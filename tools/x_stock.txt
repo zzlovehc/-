@@ -1,0 +1,170 @@
+{
+  "datasource": "xinxuan",
+  "database": "rzstar_ts_core",
+  "table": "itemstock",
+  "columns": [
+    {
+      "name": "ItemStockID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": null
+    },
+    {
+      "name": "WhsID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "MUL",
+      "comment": "仓库Id"
+    },
+    {
+      "name": "ItemID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "商品id"
+    },
+    {
+      "name": "SpecID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "规格id"
+    },
+    {
+      "name": "CompanyId",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "门店商户ID，与商户表syscompany相关联"
+    },
+    {
+      "name": "OnHandQty",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "库存数"
+    },
+    {
+      "name": "Freezed",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "N",
+      "key": null,
+      "comment": "是否冻结"
+    },
+    {
+      "name": "version",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "BookingQty",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "订购数"
+    },
+    {
+      "name": "IsSafe",
+      "type": "tinyint(3) unsigned",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "是否启用安全库存，取值：1 - 是，0 - 否"
+    },
+    {
+      "name": "MinSafeQty",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "default": "0.0000",
+      "key": null,
+      "comment": "最小安全库存"
+    },
+    {
+      "name": "MaxSafeQty",
+      "type": "decimal(18,4)",
+      "nullable": false,
+      "default": "0.0000",
+      "key": null,
+      "comment": "最大安全库存"
+    },
+    {
+      "name": "CostPrice",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "成本价"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": "品牌ID，与sysgroup表关联"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "分库标识"
+    },
+    {
+      "name": "SafetyCycleDay",
+      "type": "smallint(6)",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "安全周期天数"
+    },
+    {
+      "name": "sys_change_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": "最后修改时间"
+    },
+    {
+      "name": "modify_date",
+      "type": "datetime",
+      "nullable": false,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": "修改时间"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "ItemStockID",
+        "group_id"
+      ]
+    },
+    {
+      "name": "UNIQ_WhsID_SpecID",
+      "unique": true,
+      "columns": [
+        "WhsID",
+        "SpecID",
+        "group_id"
+      ]
+    }
+  ]
+}

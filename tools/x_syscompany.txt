@@ -1,0 +1,2090 @@
+{
+  "datasource": "xinxuan",
+  "database": "rzstar_ts_core",
+  "table": "syscompany",
+  "columns": [
+    {
+      "name": "fID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": "ID"
+    },
+    {
+      "name": "version",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "版本号"
+    },
+    {
+      "name": "CompanyCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "门店编码"
+    },
+    {
+      "name": "CompanyName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店名称"
+    },
+    {
+      "name": "CompanyType",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店类型"
+    },
+    {
+      "name": "CompanyTypeCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店类型编码"
+    },
+    {
+      "name": "Province",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "地址(省)"
+    },
+    {
+      "name": "City",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "地址(城)"
+    },
+    {
+      "name": "Region",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "地址(区)"
+    },
+    {
+      "name": "Address",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "地址(明细)"
+    },
+    {
+      "name": "Intro",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "简介"
+    },
+    {
+      "name": "Details",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "详细说明"
+    },
+    {
+      "name": "Tags",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "门店经营范围"
+    },
+    {
+      "name": "CompanyImg",
+      "type": "varchar(150)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "CompanyImgWidth",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店图片宽度"
+    },
+    {
+      "name": "CompanyImgHeight",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店图片高度"
+    },
+    {
+      "name": "QRCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "二维码"
+    },
+    {
+      "name": "Status",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "状态"
+    },
+    {
+      "name": "StatusName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "状态名称"
+    },
+    {
+      "name": "AuditStatus",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "门店认证状态"
+    },
+    {
+      "name": "AuditStatusName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店认证状态描述"
+    },
+    {
+      "name": "CreateID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建人ID"
+    },
+    {
+      "name": "CreateName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建人名称"
+    },
+    {
+      "name": "CreateDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建时间"
+    },
+    {
+      "name": "AuditID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "审核人ID"
+    },
+    {
+      "name": "AuditName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "审核人名称"
+    },
+    {
+      "name": "AuditDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "审核日期"
+    },
+    {
+      "name": "ParentID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "OpenTime",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "营业时间开始"
+    },
+    {
+      "name": "CloseTime",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "营业时间结束"
+    },
+    {
+      "name": "Phone",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "联系电话"
+    },
+    {
+      "name": "OwnerName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "户主姓名（未使用）"
+    },
+    {
+      "name": "OwnerCardNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "业主卡号（未使用）"
+    },
+    {
+      "name": "OwnerHouseNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店编号（未使用）"
+    },
+    {
+      "name": "BossUserID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户运营者ID"
+    },
+    {
+      "name": "BossName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "店主姓名"
+    },
+    {
+      "name": "BossIdCardNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "店主身份证号（未使用）"
+    },
+    {
+      "name": "BossIdCardImg",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "店主身份证照（未使用）"
+    },
+    {
+      "name": "BossIdCardImgWidth",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "店主身份证照宽度（未使用）"
+    },
+    {
+      "name": "BossIdCardImgHeight",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "店主身份证照高度（未使用）"
+    },
+    {
+      "name": "BusinessLicenseImg",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "营业执照（未使用）"
+    },
+    {
+      "name": "BusinessLicenseImgWidth",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "营业执照宽度（未使用）"
+    },
+    {
+      "name": "BusinessLicenseImgHeight",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "营业执照高度（未使用）"
+    },
+    {
+      "name": "OrgID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "GroupID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "品牌商ID，与品牌商表sysgroup表关联"
+    },
+    {
+      "name": "LogoImgUrl",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "门店LOGO图片（未使用）"
+    },
+    {
+      "name": "LogoImgWidth",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "门店LOGO图片宽度（未使用）"
+    },
+    {
+      "name": "LogoImgHeight",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "门店LOGO图片高度（未使用）"
+    },
+    {
+      "name": "HasIboxPay",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ChainID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "Longitude",
+      "type": "double(19,8)",
+      "nullable": true,
+      "default": "0.00000000",
+      "key": null,
+      "comment": "经度"
+    },
+    {
+      "name": "Latitude",
+      "type": "double(19,8)",
+      "nullable": true,
+      "default": "0.00000000",
+      "key": null,
+      "comment": "纬度"
+    },
+    {
+      "name": "OArea",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "DArea",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "BossPhone",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "店主手机号"
+    },
+    {
+      "name": "Sex",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "性别"
+    },
+    {
+      "name": "companyGID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户组schaincompany关联"
+    },
+    {
+      "name": "companyGName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户组名称"
+    },
+    {
+      "name": "X5PicDoc",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "DocID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "PriceListID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "价格清单 rb_pricelist关联"
+    },
+    {
+      "name": "PriceListName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "价格清单名称"
+    },
+    {
+      "name": "IsMdiscount",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "开启会员等级优惠1开启 0关闭"
+    },
+    {
+      "name": "AuthCertificate",
+      "type": "varchar(150)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "isBooking",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ShareInfo",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "门店详情"
+    },
+    {
+      "name": "CompanyLevel",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "ParentCompCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "ParentCompName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "TopArea",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "ProvinceArea",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "GroupName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户名称（未使用）"
+    },
+    {
+      "name": "CardCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "UserCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户店主手机号(未使用)"
+    },
+    {
+      "name": "CardName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "isDelete",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SynVersion",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "PersonID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CustTypeCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户类别(未使用)"
+    },
+    {
+      "name": "CustTypeName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CustAreaID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "所属区域(未使用)"
+    },
+    {
+      "name": "CustAreaName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "AreaFullCodes",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "FullRegion",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "Contact",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ConPhone",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "StatusCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "Consignee",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ConsiPhone",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "conAddress",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "RegionName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CityName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ProvinceName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ParentCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ParentName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "Remark",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "AllowParentPay",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "AdvTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "账户余额"
+    },
+    {
+      "name": "CreditTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "授信金额"
+    },
+    {
+      "name": "UsableTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "AccUpdateTime",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "isHaveItem",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "GroupNum",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "结算方式( (未使用)"
+    },
+    {
+      "name": "GroupNumName",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_Subscribe",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_PO",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_GT",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_GTName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_invoice",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_Ismoq",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_Isbonly",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_ShowPrices",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_ShowPricesName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_Area",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "U_AreaName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "TransMemo",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "IsTrans",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SendRequest",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "QryGroup2",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "QryGroup8",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ChannlBP",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ChannlBPCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "QryGroup9",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ApprovalID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ApprovalName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ApprovalUserName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ApprovalDateTime",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ApprovalMemo",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ApprovalUserCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CardType",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ValidComm",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "FrozenComm",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "FLTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesPercentage",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "OrderAccount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "PriceGroup",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "TradeCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ShopNo",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "vkorg",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "vkbur",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "loginAccount",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "passWord",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "AccountStatus",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "TransWays",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "TransWaysCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "KKBER",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ORebateRatio",
+      "type": "decimal(19,3)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CoeFund",
+      "type": "decimal(19,3)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ControlScope",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "smallItemTotal",
+      "type": "decimal(19,3)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CheckUserID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CheckUserCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CheckUserName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "RebateHold",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SAPAddFLToal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesAreaCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesAreaName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesGroupCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesGroupName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "smallItemAddTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "smallItemUseTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SAPTotalAmount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "PriceGroupName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "vkorgTxt",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "vkburTxt",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "kdgrp",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户级别( (未使用)"
+    },
+    {
+      "name": "kdgrpTxt",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "name2",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "SalesMan",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "Sort1",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ZZFRLXR",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ZZFRLXFS",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "NAME_CO",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "TEL_NUMBER",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ZZCWLXR",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "供应商id与msupplier（relation_company_id）表关联 - 一对一关系"
+    },
+    {
+      "name": "ZZCWLXDH",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "供应商名称"
+    },
+    {
+      "name": "ZZYJLXR",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ZZYJLXRFS",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ZZYJDZ",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ZZYXDZ",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "OverrunAmount",
+      "type": "decimal(19,3)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "OverSMSNum",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "sPasswordTimeLimit",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "sPasswordModifyTime",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ZZBYZD2",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "NIELS",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "NIELS_TXT",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "MOB_NUMBER",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ChannlManCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "StateMentTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ShortCreditTotal",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商户授信总额度"
+    },
+    {
+      "name": "SAPOrderAccount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "Remark_Line",
+      "type": "varchar(400)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商户注册地址"
+    },
+    {
+      "name": "AreaManCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "UpdateDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "OutStoreNo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "炫生活支付商户号"
+    },
+    {
+      "name": "TerminalID",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "炫生活支付设备ID"
+    },
+    {
+      "name": "AreaManName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "MonopolyCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "MonopolyName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "CardID",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ManagerCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ManagerName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ChannlManName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "BlocCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "BlocName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ChannlCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "ChannlName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "BrandCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "BrandName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "IsHQ",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "IsAddTask",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "AddTaskupDatetime",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "LineName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "1"
+    },
+    {
+      "name": "OutCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "外部系统编号"
+    },
+    {
+      "name": "SettleCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "付款方式( (未使用)"
+    },
+    {
+      "name": "SettleName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "(未使用)"
+    },
+    {
+      "name": "DepositTotal",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "保证金"
+    },
+    {
+      "name": "ExpectedDays",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订货下单-预计配送天数"
+    },
+    {
+      "name": "lastupdateTime",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订货账户资金余额最新变更时间"
+    },
+    {
+      "name": "MerchantsTypeCode",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "商户类型编码"
+    },
+    {
+      "name": "MerchantsTypeName",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "商户类型"
+    },
+    {
+      "name": "MerchantsAreaId",
+      "type": "bigint(20) unsigned",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商户区域id"
+    },
+    {
+      "name": "MerchantsAreaName",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "商户区域名称"
+    },
+    {
+      "name": "DistributorId",
+      "type": "bigint(20)",
+      "nullable": true,
+      "default": "0",
+      "key": "MUL",
+      "comment": "所属经销商ID"
+    },
+    {
+      "name": "DistributorCode",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": "MUL",
+      "comment": "所属经销商编码"
+    },
+    {
+      "name": "DistributorName",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "所属经销商名称"
+    },
+    {
+      "name": "JoiningTraderCode",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "所属加盟商编码"
+    },
+    {
+      "name": "JoiningTraderName",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "所属加盟商名称"
+    },
+    {
+      "name": "OpeningDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "开业时间"
+    },
+    {
+      "name": "MallOpen",
+      "type": "tinyint(3) unsigned",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "1开启  0停用"
+    },
+    {
+      "name": "MerchantsAreafCode",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "全商户区域编码"
+    },
+    {
+      "name": "MerchantsAreafName",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "全商户区域名称"
+    },
+    {
+      "name": "MerchantsAreafPath",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "全商户区域id"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": "MUL",
+      "comment": "品牌ID，与sysgroup表关联"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "分库标识"
+    },
+    {
+      "name": "apply_name",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "申请人"
+    },
+    {
+      "name": "apply_phone",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "申请人手机号"
+    },
+    {
+      "name": "apply_brand",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "申请品牌"
+    },
+    {
+      "name": "apply_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "申请时间"
+    },
+    {
+      "name": "approval_state",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "-1审核不通过 0待审核 1审核通过"
+    },
+    {
+      "name": "approval_remark",
+      "type": "varchar(250)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "ApprovalStatus",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "ApprovalStatusName",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "MealMallOpen",
+      "type": "tinyint(3)",
+      "nullable": false,
+      "default": "1",
+      "key": null,
+      "comment": "点餐商城公开 1开启 0停用 "
+    },
+    {
+      "name": "enterprise_subject",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "企业主体"
+    },
+    {
+      "name": "sys_change_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": "最后修改时间"
+    },
+    {
+      "name": "merchantsTypeId",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商户类型id"
+    },
+    {
+      "name": "joiningTraderId",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "所属加盟商id"
+    },
+    {
+      "name": "from_type",
+      "type": "tinyint(3)",
+      "nullable": true,
+      "default": "1",
+      "key": null,
+      "comment": "来源，取值：1-心选；2-爱家"
+    },
+    {
+      "name": "enable_public_platform",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否开启公域平台端"
+    },
+    {
+      "name": "certified_store",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "认证门店：0否，1是"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "fID"
+      ]
+    },
+    {
+      "name": "idx_groupid",
+      "unique": false,
+      "columns": [
+        "group_id"
+      ]
+    },
+    {
+      "name": "DistributorCode",
+      "unique": false,
+      "columns": [
+        "DistributorCode"
+      ]
+    },
+    {
+      "name": "idx_fid",
+      "unique": false,
+      "columns": [
+        "fID"
+      ]
+    },
+    {
+      "name": "idx_companyCode",
+      "unique": false,
+      "columns": [
+        "CompanyCode"
+      ]
+    },
+    {
+      "name": "DistributorId",
+      "unique": false,
+      "columns": [
+        "DistributorId"
+      ]
+    },
+    {
+      "name": "AuditStatus",
+      "unique": false,
+      "columns": [
+        "AuditStatus"
+      ]
+    }
+  ]
+}

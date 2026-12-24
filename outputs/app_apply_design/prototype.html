@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>润泽心选 APP · 云店申请设计稿</title>
+<style>
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  :root { --status-h: calc(34px + env(safe-area-inset-top, 0px)); --nav-h: 58px; --tabs-h: 46px; --tab-h: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    position: relative; width: 100%; max-width: 480px; height: 100vh; height: 100dvh; margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    color: #1d2733; background: #f4f6f8; font-size: 16px;
+  }
+  .screen { display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: #f4f6f8; overflow: hidden; }
+  body[data-screen="0"] #s0, body[data-screen="1"] #s1, body[data-screen="2"] #s2,
+  body[data-screen="3"] #s3, body[data-screen="4"] #s4, body[data-screen="5"] #s5,
+  body[data-screen="6"] #s6 { display: block; }
+
+  /* 状态栏 */
+  .statusbar { height: var(--status-h); padding: env(safe-area-inset-top, 0px) 22px 0 26px; display: flex; align-items: center; justify-content: space-between; background: #fff; font-size: 14px; font-weight: 600; color: #1b2430; }
+  .statusbar .sb-right { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 500; color: #3b4653; }
+  .signal { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .signal i { display: block; width: 3px; background: #3b4653; border-radius: 1px; }
+  .signal i:nth-child(1) { height: 5px; } .signal i:nth-child(2) { height: 8px; } .signal i:nth-child(3) { height: 11px; }
+  .wifi { width: 15px; height: 11px; border: 2px solid #3b4653; border-top-color: transparent; border-left-color: transparent; border-right-color: transparent; border-radius: 50%; position: relative; }
+  .wifi::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #3b4653; left: 3px; bottom: -5px; }
+  .battery { width: 23px; height: 12px; border: 1.5px solid #3b4653; border-radius: 3px; position: relative; }
+  .battery::before { content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 14px; background: #3b4653; border-radius: 1px; }
+  .battery::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 5px; background: #3b4653; border-radius: 0 1px 1px 0; }
+
+  /* 导航栏 */
+  .navbar { height: var(--nav-h); background: #fff; display: flex; align-items: center; position: relative; padding: 0 20px; border-bottom: 1px solid #eef1f4; }
+  .navbar .title { position: absolute; left: 0; right: 0; text-align: center; font-size: 19px; font-weight: 600; letter-spacing: .2px; }
+  .navbar .back { position: relative; z-index: 2; width: 34px; height: 34px; display: flex; align-items: center; }
+  .navbar .back svg { width: 22px; height: 22px; }
+  .navbar .nav-right { position: relative; z-index: 2; margin-left: auto; font-size: 14px; color: #0d7f88; font-weight: 500; }
+
+  /* 内容区 */
+  .content { position: absolute; top: calc(var(--status-h) + var(--nav-h)); left: 0; right: 0; bottom: 0; padding: 16px 16px 26px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .content.with-tab { bottom: var(--tab-h); }
+  .content.with-submit { bottom: 88px; }
+  .tabs + .content { top: calc(var(--status-h) + var(--nav-h) + var(--tabs-h)); }
+  .record-content { padding-top: 14px; }
+
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 3px 14px rgba(24, 42, 60, .05); }
+  .section-title { font-size: 17px; font-weight: 600; margin: 19px 2px 11px; letter-spacing: .2px; }
+  .muted { color: #8c96a4; }
+  .mono { font-family: "SFMono-Regular", Consolas, monospace; }
+
+  .plogo { width: 46px; height: 46px; border-radius: 10px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.5px; }
+  .plogo.jd { background: #e52320; } .plogo.mt { background: #ffc300; color: #2a2a2a; } .plogo.dy { background: #171823; }
+
+  /* 云店详情 */
+  .store-hero { padding: 18px 18px 16px; background: linear-gradient(135deg, #0e8189 0%, #0a7078 100%); color: #fff; border-radius: 16px; box-shadow: 0 6px 18px rgba(10, 112, 120, .18); }
+  .hero-top { display: flex; align-items: center; gap: 10px; }
+  .hero-top .plat { font-size: 14px; opacity: .92; }
+  .hero-tag { margin-left: auto; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+  .hero-name { font-size: 22px; font-weight: 650; margin-top: 12px; }
+  .hero-hours { font-size: 13px; opacity: .86; margin-top: 6px; }
+  .hero-divider { height: 1px; background: rgba(255,255,255,.2); margin: 15px 0 13px; }
+  .status-row { display: flex; align-items: center; justify-content: space-between; }
+  .status-left { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4cd18a; box-shadow: 0 0 0 4px rgba(76,209,138,.16); }
+  .dot.amber { background: #f0a93b; box-shadow: 0 0 0 4px rgba(240,169,59,.16); }
+  .btn-outline-light { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.75); color: #fff; border-radius: 18px; padding: 8px 15px; font-size: 14px; font-weight: 500; }
+  .detail-status-pending { display: inline-block; padding: 8px 14px; border-radius: 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.42); color: rgba(255,255,255,.94); font-size: 14px; font-weight: 500; }
+  [hidden] { display: none !important; }
+  .hero-hint { font-size: 12px; opacity: .78; margin-top: 11px; line-height: 1.5; }
+
+  .apply-entry { display: flex; align-items: center; gap: 13px; padding: 15px 16px; margin-bottom: 10px; background: #fff; border-radius: 13px; box-shadow: 0 2px 10px rgba(24,42,60,.045); }
+  .apply-ico { width: 42px; height: 42px; border-radius: 11px; background: #e8f5f6; color: #0d7f88; display: flex; align-items: center; justify-content: center; }
+  .apply-ico.orange { background: #fff2dc; color: #d98b1f; }
+  .apply-ico svg { width: 22px; height: 22px; }
+  .apply-txt { flex: 1; }
+  .apply-txt b { display: block; font-size: 15.5px; font-weight: 600; }
+  .apply-txt span { display: block; font-size: 12.5px; color: #98a2af; margin-top: 4px; }
+  .chev { color: #b9c1cb; font-size: 22px; line-height: 1; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .func-card { background: #fff; border-radius: 13px; padding: 18px 12px 16px; text-align: center; box-shadow: 0 2px 10px rgba(24,42,60,.045); }
+  .func-ico { width: 52px; height: 52px; border-radius: 50%; background: #fff4df; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
+  .func-ico svg { width: 26px; height: 26px; stroke: #e0a94c; }
+  .func-ico.blue { background: #eef2f7; } .func-ico.blue svg { stroke: #9aa8b9; }
+  .func-card b { display: block; font-size: 15px; font-weight: 600; }
+  .func-card span { display: block; font-size: 12px; color: #9aa4b1; margin-top: 5px; }
+
+  /* 底部导航 */
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tab-h); padding-bottom: env(safe-area-inset-bottom, 0px); background: #fff; border-top: 1px solid #edf0f3; display: flex; align-items: center; justify-content: space-around; }
+  .tab { width: 25%; text-align: center; color: #97a1ae; font-size: 11px; position: relative; }
+  .tab svg { width: 23px; height: 23px; display: block; margin: 0 auto 4px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .tab.active { color: #1f7fe8; font-weight: 600; }
+  .tab .badge { position: absolute; top: -2px; right: 30%; width: 7px; height: 7px; border-radius: 50%; background: #f04b4b; border: 1px solid #fff; }
+
+  /* 表单 */
+  .form-card { padding: 16px; margin-bottom: 14px; }
+  .form-store { display: flex; align-items: center; gap: 12px; }
+  .form-store .plogo { width: 42px; height: 42px; }
+  .form-store b { font-size: 16px; font-weight: 600; }
+  .form-store .sub { font-size: 12.5px; color: #929daa; margin-top: 5px; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 10px; font-size: 11.5px; font-weight: 500; }
+  .pill.green { background: #e7f7ee; color: #2aa76b; } .pill.amber { background: #fff1d9; color: #d98b1f; }
+  .pill.gray { background: #eef1f4; color: #8893a1; } .pill.blue { background: #e8f1fd; color: #2876d1; }
+  .field-label { font-size: 15px; font-weight: 600; margin: 20px 2px 11px; }
+  .opt-row { display: flex; gap: 12px; }
+  .opt { flex: 1; background: #fff; border: 1.5px solid #e8ecf0; border-radius: 12px; padding: 14px 14px; display: flex; align-items: center; gap: 10px; }
+  .opt.sel { border-color: #0d8a91; background: #f2fafb; }
+  .opt.disabled { opacity: .45; cursor: not-allowed; }
+  .radio { width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid #c6cfd8; flex: 0 0 auto; position: relative; }
+  .opt.sel .radio { border-color: #0d8a91; }
+  .opt.sel .radio::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #0d8a91; top: 4px; left: 4px; }
+  .opt b { font-size: 15px; font-weight: 600; } .opt span { display: block; font-size: 11.5px; color: #9ba5b2; margin-top: 3px; }
+  .seg { display: flex; background: #eef1f4; border-radius: 10px; padding: 4px; }
+  .seg div { flex: 1; text-align: center; padding: 9px 0; font-size: 14px; color: #7f8a98; border-radius: 8px; }
+  .seg div.on { background: #fff; color: #1d2733; font-weight: 600; box-shadow: 0 1px 5px rgba(24,42,60,.08); }
+  .date-field { margin-top: 10px; background: #fff; border-radius: 10px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #e9edf1; font-size: 14px; }
+  .date-field span:last-child { color: #6d7987; }
+  .textarea { background: #fff; border-radius: 12px; border: 1px solid #e8ecf0; padding: 14px; min-height: 92px; font-size: 14px; color: #46515e; line-height: 1.65; }
+  .notice { background: #fff8e9; border: 1px solid #f6e3bd; color: #9a7432; border-radius: 11px; padding: 12px 14px; font-size: 12.5px; line-height: 1.65; margin-top: 14px; }
+  .submitbar { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #fff; border-top: 1px solid #edf0f3; display: flex; align-items: center; gap: 12px; padding: 12px 16px 18px; }
+  .btn { border-radius: 22px; padding: 13px 0; font-size: 16px; font-weight: 600; text-align: center; }
+  .btn.ghost { width: 34%; background: #f0f3f6; color: #687483; } .btn.primary { flex: 1; background: #0d8189; color: #fff; box-shadow: 0 4px 12px rgba(13,129,137,.2); }
+  .submit-status-pending { flex: 1; text-align: center; padding: 13px 0; border-radius: 22px; background: #f0f3f6; color: #9aa4b1; font-size: 16px; font-weight: 600; }
+
+  /* 审核中详情 */
+  .review-strip { margin-top: 12px; padding: 14px 16px; background: #fff; border-radius: 13px; box-shadow: 0 2px 10px rgba(24,42,60,.045); }
+  .review-head { display: flex; align-items: center; justify-content: space-between; }
+  .review-head b { font-size: 15px; }
+  .review-head span { font-size: 12px; color: #98a2af; }
+  .steps { display: flex; align-items: center; margin-top: 14px; }
+  .step { flex: 1; text-align: center; font-size: 11.5px; color: #9aa4b1; position: relative; }
+  .step i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #d7dde4; margin: 0 auto 6px; }
+  .step.done i { background: #2aa76b; } .step.now i { background: #f0a93b; box-shadow: 0 0 0 4px rgba(240,169,59,.16); }
+  .step.done, .step.now { color: #3e4a57; font-weight: 500; }
+  .step::after { content: ""; position: absolute; top: 4px; left: calc(50% + 10px); right: calc(-50% + 10px); height: 1px; background: #e4e9ee; }
+  .step:last-child::after { display: none; }
+  .link-amber { color: #d98b1f; font-size: 13px; }
+
+  /* 商品列表 */
+  .shop-bar { background: #fff; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .shop-bar .plogo { width: 36px; height: 36px; border-radius: 8px; font-size: 12px; }
+  .shop-bar .txt { font-size: 12.5px; color: #65717f; line-height: 1.5; }
+  .list-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 11px; }
+  .list-head b { font-size: 17px; } .list-head span { font-size: 12.5px; color: #98a2af; }
+  .link-btn { color: #0d8189; font-size: 13px; font-weight: 500; }
+  .prod { background: #fff; border-radius: 13px; padding: 14px; margin-bottom: 11px; display: flex; gap: 13px; position: relative; box-shadow: 0 2px 10px rgba(24,42,60,.045); }
+  .prod-img { width: 78px; height: 78px; border-radius: 10px; background: #f2f4f6; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .prod-img .plogo { width: 45px; height: 45px; font-size: 13px; }
+  .prod-img.off .plogo { opacity: .55; }
+  .check { position: absolute; left: 19px; top: 19px; width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #c8d0d9; background: rgba(255,255,255,.85); }
+  .check.on { background: #0d8189; border-color: #0d8189; }
+  .check.on::after { content: "✓"; color: #fff; font-size: 12px; position: absolute; left: 3px; top: -1px; }
+  .check.disabled { opacity: .45; cursor: not-allowed; }
+  .prod-main { flex: 1; min-width: 0; }
+  .prod-name { font-size: 15px; font-weight: 600; line-height: 1.4; padding-right: 2px; }
+  .prod.off .prod-name { color: #98a2af; }
+  .prod-price { color: #e52320; font-size: 15px; font-weight: 600; margin-top: 12px; }
+  .prod.off .prod-price { color: #aeb6c0; }
+  .prod-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+  .prod-act { font-size: 12.5px; color: #0d8189; border: 1px solid #b9dcdf; border-radius: 14px; padding: 6px 10px; white-space: nowrap; }
+  .prod-act.amber { color: #c8871d; border-color: #ecd2a4; }
+  .prod-act.pending { color: #c8871d; border-color: transparent; padding: 6px 0; font-weight: 500; }
+  .batch-bar { position: absolute; left: 16px; right: 16px; bottom: 82px; background: #1d2733; color: #fff; border-radius: 24px; height: 48px; display: flex; align-items: center; padding: 0 8px 0 18px; box-shadow: 0 6px 18px rgba(24,42,60,.25); font-size: 13.5px; }
+  .batch-bar .go { margin-left: auto; background: #fff; color: #1d2733; border-radius: 19px; padding: 8px 14px; font-weight: 600; }
+
+  /* 商品申请弹层 */
+  .prod-info { display: flex; gap: 13px; }
+  .prod-info .prod-img { width: 68px; height: 68px; }
+  .prod-info b { font-size: 15.5px; }
+  .prod-info .price { color: #e52320; font-size: 14px; font-weight: 600; margin-top: 8px; }
+  .codes { margin-top: 8px; font-size: 11.5px; color: #8e99a6; }
+  .reason-box .textarea { min-height: 76px; }
+
+  /* 申请记录 */
+  .tabs { display: flex; background: #fff; border-bottom: 1px solid #eef1f4; padding: 0 8px; }
+  .tabs div { flex: 1; text-align: center; padding: 14px 0 12px; font-size: 14px; color: #8993a0; position: relative; }
+  .tabs div.on { color: #1d2733; font-weight: 600; }
+  .tabs div.on::after { content: ""; position: absolute; left: 27%; right: 27%; bottom: 0; height: 3px; background: #0d8189; border-radius: 2px; }
+  .rec { background: #fff; border-radius: 13px; padding: 15px; margin-bottom: 11px; box-shadow: 0 2px 10px rgba(24,42,60,.045); }
+  .rec-top { display: flex; align-items: center; gap: 10px; }
+  .rec-ico { width: 34px; height: 34px; border-radius: 9px; background: #e8f5f6; color: #0d8189; display: flex; align-items: center; justify-content: center; }
+  .rec-ico.orange { background: #fff2dc; color: #d98b1f; }
+  .rec-ico svg { width: 18px; height: 18px; }
+  .rec-top b { font-size: 14.5px; font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rec-top .pill { margin-left: auto; flex: none; }
+  .rec-title { font-size: 14px; color: #3e4a57; margin-top: 11px; line-height: 1.5; }
+  .rec-meta { font-size: 11.5px; color: #9aa4b1; margin-top: 9px; display: flex; align-items: center; }
+  .rec-meta .chev { margin-left: auto; font-size: 18px; }
+
+  /* ===== 原型交互增强 ===== */
+  html { background: #dde3e9; }
+  body { box-shadow: 0 0 26px rgba(24,42,60,.16); }
+  .clickable { cursor: pointer; }
+  .clickable:active { opacity: .72; }
+  .app-head { background: #fff; padding: 4px 18px 15px; display: flex; align-items: center; gap: 10px; }
+  .app-head h1 { margin: 0; font-size: 24px; font-weight: 700; }
+  .new-pill { background: #f03434; color: #fff; border-radius: 12px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+  .home-content { position: absolute; top: calc(var(--status-h) + var(--nav-h)); left: 0; right: 0; bottom: var(--tab-h); padding: 0 16px 22px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .home-card { background: linear-gradient(135deg, #0e8189 0%, #0a7078 100%); border-radius: 16px; padding: 18px; color: #fff; margin-top: 14px; box-shadow: 0 6px 18px rgba(10,112,120,.18); }
+  .home-card .hc-name { font-size: 20px; font-weight: 650; }
+  .home-card .hc-sub { font-size: 13px; opacity: .86; margin-top: 7px; }
+  .home-card .hc-tag { float: right; background: #e8a23c; border-radius: 9px; padding: 4px 10px; font-size: 12px; }
+  .range-pills { display: flex; gap: 8px; margin-top: 18px; }
+  .range-pill { border: 1px solid rgba(255,255,255,.7); border-radius: 18px; padding: 7px 13px; font-size: 13px; cursor: pointer; }
+  .range-pill.on { background: #fff; color: #0d7f88; font-weight: 600; border-color: #fff; }
+  .metrics { display: flex; gap: 42px; margin-top: 20px; }
+  .metric b { display: block; font-size: 34px; line-height: 1.1; font-weight: 650; }
+  .metric span { display: block; font-size: 12.5px; opacity: .86; margin-top: 7px; }
+  .home-status { display: flex; align-items: center; gap: 8px; margin-top: 19px; font-size: 12.5px; }
+  .home-status .sp { background: rgba(255,255,255,.18); border-radius: 16px; padding: 6px 11px; display: flex; align-items: center; gap: 7px; }
+  .home-store { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 13px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(24,42,60,.045); cursor: pointer; }
+  .home-store .info { flex: 1; min-width: 0; }
+  .home-store b { display: block; font-size: 15.5px; font-weight: 600; }
+  .home-store small { display: block; color: #98a2af; font-size: 12.5px; margin-top: 4px; }
+  .home-store .hrs { display: block; color: #a5aeba; font-size: 11.5px; margin-top: 5px; }
+  .home-section { font-size: 17px; font-weight: 600; margin: 19px 3px 11px; }
+  .home-section span { color: #9aa4b1; font-size: 13px; font-weight: 400; margin-left: 5px; }
+  .toast { position: absolute; left: 50%; top: 118px; transform: translateX(-50%) translateY(-8px); background: rgba(29,39,51,.92); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; z-index: 70; opacity: 0; transition: .2s; pointer-events: none; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .mask { position: absolute; inset: 0; background: rgba(20,28,38,.42); z-index: 50; display: none; }
+  .mask.on { display: block; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 18px 18px 0 0; padding: 20px 18px calc(26px + env(safe-area-inset-bottom, 0px)); z-index: 51; transform: translateY(105%); transition: transform .24s ease; }
+  .sheet.on { transform: translateY(0); }
+  .sheet h3 { margin: 0; font-size: 18px; }
+  .sheet .sub { color: #9aa4b1; font-size: 12.5px; margin-top: 6px; }
+  .sheet dl { margin: 18px 0 0; }
+  .sheet dl div { display: flex; padding: 9px 0; border-bottom: 1px solid #f0f3f5; font-size: 13.5px; }
+  .sheet dt { width: 90px; flex: none; color: #9aa4b1; }
+  .sheet dd { margin: 0; color: #3e4a57; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .sheet-actions { position: sticky; bottom: 0; display: flex; gap: 12px; margin-top: 20px; padding: 12px 0; background: #fff; }
+  .sheet-actions .btn { flex: 1; padding: 12px 0; font-size: 14px; }
+  input[type="datetime-local"] { width: 100%; border: 1px solid #e8ecf0; border-radius: 10px; padding: 12px 13px; font-size: 14px; color: #46515e; background: #fff; margin-top: 10px; }
+  textarea { width: 100%; border: 1px solid #e8ecf0; border-radius: 12px; padding: 14px; font-size: 14px; color: #46515e; line-height: 1.65; resize: none; font-family: inherit; }
+
+  @media (max-width: 400px) {
+    :root { --tabs-h: 40px; }
+    .statusbar { padding-left: 16px; padding-right: 16px; }
+    .navbar { padding: 0 14px; }
+    .navbar .title { font-size: 18px; }
+    .content { padding-left: 12px; padding-right: 12px; }
+    .tabs { padding: 0 4px; }
+    .tabs div { padding: 12px 0 10px; font-size: 13px; }
+    .rec { padding: 13px; }
+    .rec-top { gap: 8px; }
+    .rec-top b { font-size: 13.5px; }
+    .rec-top .pill { font-size: 11px; padding: 4px 8px; }
+    .rec-title { font-size: 13px; }
+    .sheet { padding-left: 14px; padding-right: 14px; }
+    .sheet dt { width: 72px; }
+  }
+</style>
+</head>
+<body data-screen="0">
+
+<script>
+(function () {
+  var s = new URLSearchParams(location.search).get('s') || '0';
+  document.body.setAttribute('data-screen', s);
+})();
+</script>
+
+<!-- ============ 0. 超级水站首页 ============ -->
+<div class="screen" id="s0">
+  <div class="statusbar"><span>11:12</span><div class="sb-right"><span>20.4 KB/s</span><span class="signal"><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></div></div>
+  <div class="app-head"><h1>超级水站</h1><span class="new-pill">新功能</span></div>
+  <div class="home-content">
+    <div class="home-card">
+      <span class="hc-tag">超级水站</span>
+      <div class="hc-name">怡宝 · 梅华街道水站</div>
+      <div class="hc-sub">门店：001　已开通 4 个平台云店</div>
+      <div class="range-pills">
+        <div class="range-pill on" data-range="today">今日</div>
+        <div class="range-pill" data-range="d7">近7天</div>
+        <div class="range-pill" data-range="d30">近30天</div>
+        <div class="range-pill" data-range="custom">自定义</div>
+      </div>
+      <div class="metrics"><div class="metric"><b id="metricOrders">128</b><span>今日订单量（平台）</span></div><div class="metric"><b id="metricDone">96</b><span>今日已送达（平台）</span></div></div>
+      <div class="home-status"><span class="sp"><span class="dot"></span><span id="openCount">3</span> 家营业中</span><span>点击下方平台云店可申请营业/休息</span></div>
+    </div>
+
+    <div class="home-section">我的云店<span>· 4 个平台</span></div>
+    <div class="home-store clickable" data-store="dy"><div class="plogo dy">抖音</div><div class="info"><b>抖音来客 · 梅华街道水站</b><small>抖音团购旗舰店</small><span class="hrs">营业每日 08:00 — 20:00</span></div><span class="pill green store-status">营业中</span></div>
+    <div class="home-store clickable" data-store="jd"><div class="plogo jd">京东</div><div class="info"><b>京东秒送 · 梅华水站秒送店</b><small>周一 至 周日</small><span class="hrs">营业 09:00 — 21:00</span></div><span class="pill green store-status">营业中</span></div>
+    <div class="home-store clickable" data-store="mt"><div class="plogo mt">美团</div><div class="info"><b>美团 · 怡宝梅华店</b><small>外卖云平台店</small><span class="hrs">营业 08:00 — 22:00</span></div><span class="pill gray store-status">休息中</span></div>
+    <div class="home-store clickable" data-store="mtflash"><div class="plogo mt">美团</div><div class="info"><b>美团闪购 · 怡宝梅华闪购店</b><small>闪购超市店</small><span class="hrs">营业 08:00 — 22:30</span></div><span class="pill gray store-status">休息中</span></div>
+
+    <div class="home-section">水站经营功能</div>
+    <div class="grid2">
+      <div class="func-card clickable" data-act="open-product-list"><div class="func-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></svg></div><b>商品管理</b><span>上架 · 库存维护</span></div>
+      <div class="func-card clickable" data-act="open-records"><div class="func-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg></div><b>申请记录</b><span>查询 · 进度跟踪</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9H4z"/></svg>首页</div>
+    <div class="tab" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg>配送订单</div>
+    <div class="tab active" data-tab="station"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3M8 14h8"/></svg>超级水站</div>
+    <div class="tab" data-tab="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>我的</div>
+  </div>
+</div>
+
+<!-- ============ 1. 云店详情：申请入口 ============ -->
+<div class="screen" id="s1">
+  <div class="statusbar"><span>11:44</span><div class="sb-right"><span>20.4 KB/s</span><span class="signal"><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></div></div>
+  <div class="navbar"><div class="back clickable" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2733" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div><div class="title">云店详情</div></div>
+  <div class="content with-tab">
+    <div class="store-hero">
+      <div class="hero-top"><div class="hero-top"><span class="plogo jd" style="width:28px;height:28px;border-radius:7px;font-size:11px">京东</span></div><span class="plat">京东秒送</span><span class="hero-tag">超级水站</span></div>
+      <div class="hero-name">梅华水站秒送店</div>
+      <div class="hero-hours">营业 09:00 — 21:00</div>
+      <div class="hero-divider"></div>
+      <div class="status-row"><div class="status-left"><span class="dot"></span>营业中</div><button class="btn-outline-light clickable" id="detailStatusBtn" data-act="open-store-apply">申请休息</button><span class="detail-status-pending" id="detailStatusText" hidden>申请休息（审核中）</span></div>
+      <div class="hero-hint">营业状态变更需提交申请，审核通过后生效</div>
+    </div>
+
+    <div class="section-title">经营申请</div>
+    <div class="apply-entry clickable" data-act="open-store-apply">
+      <div class="apply-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+      <div class="apply-txt"><b>云店营业/休息申请</b><span>申请营业、休息或恢复营业</span></div><span class="chev">›</span>
+    </div>
+    <div class="apply-entry clickable" data-act="open-product-list">
+      <div class="apply-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5h16v4H4zM4 13.5h16v4H4z"/><path d="M8 8.5h2M8 15.5h2"/></svg></div>
+      <div class="apply-txt"><b>云店商品上/下架申请</b><span>商品售卖状态变更与进度查看</span></div><span class="chev">›</span>
+    </div>
+
+    <div class="section-title">单店经营与管理</div>
+    <div class="grid2">
+      <div class="func-card clickable" data-act="open-product-list"><div class="func-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></svg></div><b>商品管理</b><span>上架 · 库存维护</span></div>
+      <div class="func-card"><div class="func-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg></div><b>订单管理</b><span>接单 · 配送跟踪</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9H4z"/></svg>首页</div>
+    <div class="tab" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg>配送订单</div>
+    <div class="tab active" data-tab="station"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3M8 14h8"/></svg>超级水站</div>
+    <div class="tab" data-tab="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>我的</div>
+  </div>
+</div>
+
+<!-- ============ 2. 云店营业/休息申请表单 ============ -->
+<div class="screen" id="s2">
+  <div class="statusbar"><span>11:44</span><div class="sb-right"><span>20.4 KB/s</span><span class="signal"><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></div></div>
+  <div class="navbar"><div class="back clickable" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2733" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div><div class="title">云店营业/休息申请</div><div class="nav-right clickable" data-act="open-records">申请记录</div></div>
+  <div class="content with-submit">
+    <div class="card form-card">
+      <div class="form-store"><div class="plogo jd">京东</div><div><b>梅华水站秒送店</b><div class="sub">京东秒送 · 营业 09:00 — 21:00</div></div><span class="pill green" style="margin-left:auto">营业中</span></div>
+    </div>
+
+    <div class="field-label">申请类型</div>
+    <div class="opt-row">
+      <div class="opt sel clickable" data-type="rest"><span class="radio"></span><div><b>申请休息</b><span>暂停接单，停止营业</span></div></div>
+      <div class="opt disabled" data-type="open"><span class="radio"></span><div><b>申请营业</b><span>恢复接单，开始营业</span></div></div>
+    </div>
+
+    <div class="field-label">申请原因 <span class="muted" style="font-weight:400;font-size:12px">（选填）</span></div>
+    <textarea id="storeReason" class="textarea">门店设备检修，申请暂停营业 2 小时，预计 14:00 恢复。</textarea>
+
+    <div class="notice">提交后进入运营审核，审核期间门店保持当前营业状态。可在「我的申请」查看审核进度，审核通过后自动生效。</div>
+  </div>
+  <div class="submitbar"><div class="btn ghost clickable" data-act="back">取消</div><div class="btn primary clickable" data-act="submit-store">提交申请</div><span class="submit-status-pending" id="submitStorePending" hidden>申请休息（审核中）</span></div>
+</div>
+
+<!-- ============ 3. 云店详情：审核中状态 ============ -->
+<div class="screen" id="s3">
+  <div class="statusbar"><span>11:46</span><div class="sb-right"><span>20.4 KB/s</span><span class="signal"><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></div></div>
+  <div class="navbar"><div class="back clickable" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2733" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div><div class="title">云店详情</div></div>
+  <div class="content with-tab">
+    <div class="store-hero">
+      <div class="hero-top"><span class="plogo jd" style="width:28px;height:28px;border-radius:7px;font-size:11px">京东</span><span class="plat">京东秒送</span><span class="hero-tag">超级水站</span></div>
+      <div class="hero-name">梅华水站秒送店</div>
+      <div class="hero-hours">营业 09:00 — 21:00</div>
+      <div class="hero-divider"></div>
+      <div class="status-row"><div class="status-left"><span class="dot"></span>营业中</div><span class="detail-status-pending" id="detailStatusTextS3">申请休息（审核中）</span></div>
+      <div class="hero-hint">审核期间保持当前营业状态，通过后自动切换为休息</div>
+    </div>
+
+    <div class="review-strip">
+      <div class="review-head"><b>申请进度 · YY001</b><span class="link-amber clickable" data-act="withdraw-store">撤回申请</span></div>
+      <div style="font-size:12.5px;color:#8993a0;margin-top:8px">申请休息 · 11:40 提交</div>
+      <div class="steps">
+        <div class="step done"><i></i>提交申请</div><div class="step now"><i></i>运营审核</div><div class="step"><i></i>状态生效</div>
+      </div>
+    </div>
+
+    <div class="section-title">经营申请</div>
+    <div class="apply-entry clickable" data-act="open-store-apply">
+      <div class="apply-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+      <div class="apply-txt"><b>云店营业/休息申请</b><span>当前有 1 条申请审核中</span></div><span class="chev">›</span>
+    </div>
+    <div class="apply-entry clickable" data-act="open-product-list">
+      <div class="apply-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5h16v4H4zM4 13.5h16v4H4z"/><path d="M8 8.5h2M8 15.5h2"/></svg></div>
+      <div class="apply-txt"><b>云店商品上/下架申请</b><span>商品售卖状态变更与进度查看</span></div><span class="chev">›</span>
+    </div>
+
+    <div class="section-title">单店经营与管理</div>
+    <div class="grid2">
+      <div class="func-card clickable" data-act="open-product-list"><div class="func-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></svg></div><b>商品管理</b><span>上架 · 库存维护</span></div>
+      <div class="func-card"><div class="func-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg></div><b>订单管理</b><span>接单 · 配送跟踪</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9H4z"/></svg>首页</div>
+    <div class="tab" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg>配送订单</div>
+    <div class="tab active" data-tab="station"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3M8 14h8"/></svg>超级水站</div>
+    <div class="tab" data-tab="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>我的</div>
+  </div>
+</div>
+
+<!-- ============ 4. 商品列表：上下架申请入口 ============ -->
+<div class="screen" id="s4">
+  <div class="statusbar"><span>11:07</span><div class="sb-right"><span>5.04 KB/s</span><span class="signal"><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></div></div>
+  <div class="navbar"><div class="back clickable" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2733" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div><div class="title">商品列表</div><div class="nav-right clickable" data-act="open-records">申请记录</div></div>
+  <div class="content with-tab">
+    <div class="shop-bar"><div class="plogo jd">京东</div><div class="txt">当前云店：梅华水站秒送店<br>09:00 — 21:00 · 营业中</div></div>
+    <div class="list-head"><div><b>上架商品</b> <span id="prodCount">共 36 件</span></div><span class="link-btn clickable" data-act="toggle-select-all">批量申请</span></div>
+
+    <div class="prod" data-id="p1">
+      <div class="check on clickable" data-check="p1"></div><div class="prod-img"><div class="plogo jd">京东</div></div>
+      <div class="prod-main"><div class="prod-name">怡宝纯净水 6L×3（整箱）</div><div class="prod-price">售价 ¥39</div></div>
+      <div class="prod-side"><span class="pill green prod-status">在售</span><span class="prod-act clickable" data-act="open-product-apply" data-id="p1">申请下架</span></div>
+    </div>
+    <div class="prod" data-id="p2">
+      <div class="check on clickable" data-check="p2"></div><div class="prod-img"><div class="plogo jd">京东</div></div>
+      <div class="prod-main"><div class="prod-name">怡宝纯净水 1.55L×12（整箱）</div><div class="prod-price">售价 ¥39</div></div>
+      <div class="prod-side"><span class="pill green prod-status">在售</span><span class="prod-act clickable" data-act="open-product-apply" data-id="p2">申请下架</span></div>
+    </div>
+    <div class="prod" data-id="p3">
+      <div class="check disabled"></div><div class="prod-img"><div class="plogo jd">京东</div></div>
+      <div class="prod-main"><div class="prod-name">怡宝泡茶水 5L×4（整箱）</div><div class="prod-price">售价 ¥41.8</div></div>
+      <div class="prod-side"><span class="pill green prod-status">在售</span><span class="prod-act pending">下架审核中</span></div>
+    </div>
+    <div class="prod off" data-id="p4">
+      <div class="check clickable" data-check="p4"></div><div class="prod-img off"><div class="plogo jd">京东</div></div>
+      <div class="prod-main"><div class="prod-name">怡宝纯净水 4.5L×4（整箱）</div><div class="prod-price">售价 ¥41.8</div></div>
+      <div class="prod-side"><span class="pill gray prod-status">已下架</span><span class="prod-act clickable" data-act="open-product-apply" data-id="p4">申请上架</span></div>
+    </div>
+  </div>
+  <div class="batch-bar clickable" data-act="batch-apply"><span id="batchCount">已选 2 件商品</span><span class="go">批量申请下架</span></div>
+  <div class="tabbar">
+    <div class="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9H4z"/></svg>首页</div>
+    <div class="tab" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg>配送订单</div>
+    <div class="tab active" data-tab="station"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3M8 14h8"/></svg>超级水站</div>
+    <div class="tab" data-tab="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>我的</div>
+  </div>
+</div>
+
+<!-- ============ 5. 商品上/下架申请表单 ============ -->
+<div class="screen" id="s5">
+  <div class="statusbar"><span>11:08</span><div class="sb-right"><span>5.04 KB/s</span><span class="signal"><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></div></div>
+  <div class="navbar"><div class="back clickable" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2733" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div><div class="title">商品上/下架申请</div></div>
+  <div class="content with-submit">
+    <div class="card form-card">
+      <div class="prod-info">
+        <div class="prod-img"><div class="plogo jd">京东</div></div>
+        <div style="flex:1"><b>怡宝纯净水 6L×3（整箱）</b><div class="price">售价 ¥39</div><div class="codes">SPU：SP100236 · SKU：SKU88301</div></div>
+        <span class="pill green" style="align-self:flex-start">在售</span>
+      </div>
+    </div>
+
+    <div class="field-label">申请类型</div>
+    <div class="opt-row">
+      <div class="opt sel clickable" data-type="off"><span class="radio"></span><div><b>申请下架</b><span>停止售卖，不再接单</span></div></div>
+      <div class="opt disabled" data-type="on"><span class="radio"></span><div><b>申请上架</b><span>恢复售卖，开始接单</span></div></div>
+    </div>
+
+    <div class="field-label">申请原因 <span class="muted" style="font-weight:400;font-size:12px">（选填）</span></div>
+    <textarea id="productReason" class="textarea reason-box">临期商品，申请提前下架并更换批次。</textarea>
+
+    <div class="notice">提交后进入运营审核，审核期间商品保持当前售卖状态。多件商品可返回列表勾选后批量申请。</div>
+  </div>
+  <div class="submitbar"><div class="btn ghost clickable" data-act="back">取消</div><div class="btn primary clickable" data-act="submit-product">提交申请</div></div>
+</div>
+
+<!-- ============ 6. 我的申请 ============ -->
+<div class="screen" id="s6">
+  <div class="statusbar"><span>11:48</span><div class="sb-right"><span>20.4 KB/s</span><span class="signal"><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></div></div>
+  <div class="navbar"><div class="back clickable" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2733" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div><div class="title">我的申请</div></div>
+  <div class="tabs"><div class="on clickable" data-filter="全部">全部</div><div class="clickable" data-filter="待审核">待审核</div><div class="clickable" data-filter="已通过">已通过</div><div class="clickable" data-filter="已驳回">已驳回</div></div>
+  <div class="content with-tab record-content">
+    <div id="recordList">
+    <div class="rec clickable" data-id="r1" data-kind="store">
+      <div class="rec-top"><div class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><b>云店营业/休息申请</b><span class="pill amber rec-status">待审核</span></div>
+      <div class="rec-title">梅华水站秒送店 · 申请休息</div>
+      <div class="rec-meta mono">YY001 · 2026-12-07 11:40 提交<span class="chev">›</span></div>
+    </div>
+    <div class="rec clickable" data-id="r2" data-kind="product">
+      <div class="rec-top"><div class="rec-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5h16v4H4zM4 13.5h16v4H4z"/><path d="M8 8.5h2M8 15.5h2"/></svg></div><b>云店商品上/下架申请</b><span class="pill green rec-status">已通过</span></div>
+      <div class="rec-title">怡宝纯净水 6L×3（整箱） · 申请下架</div>
+      <div class="rec-meta mono">SP001 · 2026-12-07 11:32 提交<span class="chev">›</span></div>
+    </div>
+    <div class="rec clickable" data-id="r3" data-kind="product">
+      <div class="rec-top"><div class="rec-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5h16v4H4zM4 13.5h16v4H4z"/><path d="M8 8.5h2M8 15.5h2"/></svg></div><b>云店商品上/下架申请</b><span class="pill gray rec-status">已驳回</span></div>
+      <div class="rec-title">怡宝纯净水 4.5L×4（整箱） · 申请上架</div>
+      <div class="rec-meta mono">SP002 · 2026-12-06 16:20 提交<span class="chev">›</span></div>
+    </div>
+    <div class="rec clickable" data-id="r4" data-kind="store">
+      <div class="rec-top"><div class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><b>云店营业/休息申请</b><span class="pill green rec-status">已通过</span></div>
+      <div class="rec-title">美团闪购 · 怡宝梅华店 · 申请营业</div>
+      <div class="rec-meta mono">YY002 · 2026-12-06 09:15 提交<span class="chev">›</span></div>
+    </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9H4z"/></svg>首页</div>
+    <div class="tab" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h7"/></svg>配送订单</div>
+    <div class="tab" data-tab="station"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3M8 14h8"/></svg>超级水站</div>
+    <div class="tab active" data-tab="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>我的</div>
+  </div>
+</div>
+
+<div class="toast" id="toast">提示</div>
+<div class="mask" id="mask" data-sheet="close"></div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var body = document.body;
+
+  var stores = {
+    dy: { name: '抖音来客 · 梅华街道水站', plat: '抖音来客', hours: '营业每日 08:00 — 20:00', status: '营业中', pending: null },
+    jd: { name: '京东秒送 · 梅华水站秒送店', plat: '京东秒送', hours: '营业 09:00 — 21:00', status: '营业中', pending: null },
+    mt: { name: '美团 · 怡宝梅华店', plat: '美团', hours: '营业 08:00 — 22:00', status: '休息中', pending: null },
+    mtflash: { name: '美团闪购 · 怡宝梅华闪购店', plat: '美团闪购', hours: '营业 08:00 — 22:30', status: '休息中', pending: null }
+  };
+  var products = [
+    { id: 'p1', name: '怡宝纯净水 6L×3（整箱）', price: 39, spu: 'SP100236', sku: 'SKU88301', status: '在售', pending: null },
+    { id: 'p2', name: '怡宝纯净水 1.55L×12（整箱）', price: 39, spu: 'SP100241', sku: 'SKU88302', status: '在售', pending: null },
+    { id: 'p3', name: '怡宝泡茶水 5L×4（整箱）', price: 41.8, spu: 'SP100258', sku: 'SKU88317', status: '在售', pending: 'off' },
+    { id: 'p4', name: '怡宝纯净水 4.5L×4（整箱）', price: 41.8, spu: 'SP100263', sku: 'SKU88321', status: '已下架', pending: null }
+  ];
+  var state = {
+    screen: '0', history: [], storeKey: 'jd', selected: { p1: true, p2: true },
+    apply: { kind: 'store', type: 'rest', items: [] },
+    filter: '全部', records: [
+      { id: 'r1', no: 'YY001', kind: 'store', title: '云店营业/休息申请', desc: '梅华水站秒送店 · 申请休息', time: '2026-12-07 11:40', status: '待审核', storeKey: 'jd', type: 'rest' },
+      { id: 'r2', no: 'SP001', kind: 'product', title: '云店商品上/下架申请', desc: '怡宝纯净水 6L×3（整箱） · 申请下架', time: '2026-12-07 11:32', status: '已通过', items: ['p1'], type: 'off' },
+      { id: 'r3', no: 'SP002', kind: 'product', title: '云店商品上/下架申请', desc: '怡宝纯净水 4.5L×4（整箱） · 申请上架', time: '2026-12-06 16:20', status: '已驳回', items: ['p4'], type: 'on' },
+      { id: 'r4', no: 'YY002', kind: 'store', title: '云店营业/休息申请', desc: '美团闪购 · 怡宝梅华闪购店 · 申请营业', time: '2026-12-06 09:15', status: '已通过', storeKey: 'mtflash', type: 'open' },
+      { id: 'r5', no: 'YY003', kind: 'store', title: '云店营业/休息申请', desc: '美团 · 怡宝梅华店 · 申请营业', time: '2026-12-07 10:05', status: '待审核', storeKey: 'mt', type: 'open' }
+    ], seq: 3
+  };
+  state.records.forEach(function (r) {
+    if (r.kind === 'store' && r.status === '待审核' && stores[r.storeKey]) stores[r.storeKey].pending = r;
+  });
+  var ranges = {
+    today: [128, 96], d7: [896, 812], d30: [3840, 3712], custom: [256, 240]
+  };
+
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._timer); t._timer = setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
+  function go(screen, push) {
+    if (push !== false && state.screen !== screen) state.history.push(state.screen);
+    state.screen = String(screen); body.setAttribute('data-screen', state.screen);
+    closeSheet();
+  }
+  function back() {
+    var prev = state.history.pop() || '0';
+    go(prev, false);
+  }
+  function closeSheet() { $('#sheet').classList.remove('on'); $('#mask').classList.remove('on'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmtTime(v) { return (v || '').replace('T', ' '); }
+  function typeText(kind, type) {
+    if (kind === 'store') return type === 'rest' ? '申请休息' : '申请营业';
+    return type === 'off' ? '申请下架' : '申请上架';
+  }
+  function storePending(storeKey, type) {
+    for (var i = 0; i < state.records.length; i++) {
+      var r = state.records[i];
+      if (r.kind === 'store' && r.status === '待审核' && r.storeKey === storeKey && (!type || r.type === type)) return r;
+    }
+    return null;
+  }
+  function syncStoreSubmit() {
+    var s = stores[state.storeKey];
+    var actionType = s.status === '营业中' ? 'rest' : 'open';
+    var pending = storePending(state.storeKey, actionType);
+    var btn = $('#s2 .submitbar .btn.primary'), text = $('#submitStorePending');
+    if (btn) {
+      btn.textContent = '提交申请';
+      btn.hidden = !!pending;
+      btn.classList.toggle('clickable', !pending);
+      if (pending) btn.removeAttribute('data-act'); else btn.setAttribute('data-act', 'submit-store');
+    }
+    if (text) {
+      text.textContent = pending ? typeText('store', pending.type) + '（审核中）' : '';
+      text.hidden = !pending;
+    }
+  }
+
+  /* 首页 */
+  function renderHome() {
+    $$('.range-pill').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-range') === 'today'); });
+    $('#metricOrders').textContent = ranges.today[0]; $('#metricDone').textContent = ranges.today[1];
+    $$('.home-store').forEach(function (el) {
+      var s = stores[el.getAttribute('data-store')], pill = $('.store-status', el);
+      pill.textContent = s.status === '营业中' ? '营业中' : '休息中';
+      pill.className = 'pill store-status ' + (s.status === '营业中' ? 'green' : 'gray');
+    });
+    $('#openCount').textContent = Object.keys(stores).filter(function (k) { return stores[k].status === '营业中'; }).length;
+  }
+
+  /* 云店详情 */
+  function renderDetail() {
+    var s = stores[state.storeKey];
+    var platCls = state.storeKey === 'dy' ? 'dy' : state.storeKey === 'jd' ? 'jd' : 'mt';
+    var platShort = state.storeKey === 'dy' ? '抖音' : state.storeKey === 'jd' ? '京东' : '美团';
+    $$('#s1 .plogo, #s3 .plogo').forEach(function (el) { el.className = 'plogo ' + platCls; el.textContent = platShort; });
+    $$('#s1 .hero-name, #s3 .hero-name').forEach(function (el) { el.textContent = s.name.split(' · ')[1] || s.name; });
+    $$('#s1 .hero-top .plat, #s3 .hero-top .plat').forEach(function (el) { el.textContent = s.plat; });
+    $$('#s1 .hero-hours, #s3 .hero-hours').forEach(function (el) { el.textContent = s.hours; });
+    $$('#s1 .status-left, #s3 .status-left').forEach(function (el) {
+      el.innerHTML = '<span class="dot' + (s.status === '营业中' ? '' : ' amber') + '"></span>' + s.status;
+    });
+
+    var actionType = s.status === '营业中' ? 'rest' : 'open';
+    var pending = storePending(state.storeKey, actionType);
+    var btn = $('#detailStatusBtn'), statusText = $('#detailStatusText');
+    if (btn) {
+      btn.textContent = typeText('store', actionType);
+      btn.hidden = !!pending;
+      btn.classList.toggle('clickable', !pending);
+      if (pending) btn.removeAttribute('data-act'); else btn.setAttribute('data-act', 'open-store-apply');
+    }
+    if (statusText) {
+      statusText.textContent = pending ? typeText('store', pending.type) + '（审核中）' : '';
+      statusText.hidden = !pending;
+    }
+    var hint = $('#s1 .hero-hint');
+    if (hint) hint.textContent = pending ? '该申请审核中，审核通过后自动生效' : '营业状态变更需提交申请，审核通过后生效';
+
+    $('#s2 .form-store .plogo').className = 'plogo ' + platCls;
+    $('#s2 .form-store .plogo').textContent = platShort;
+    $('#s2 .form-store b').textContent = s.name.split(' · ')[1] || s.name;
+    $('#s2 .form-store .sub').textContent = s.plat + ' · ' + s.hours;
+    var formPill = $('#s2 .form-store .pill');
+    formPill.textContent = s.status;
+    formPill.className = 'pill ' + (s.status === '营业中' ? 'green' : 'gray');
+    syncStoreSubmit();
+
+    var rec = s.pending || storePending(state.storeKey);
+    var strip = $('#s3 .review-strip');
+    if (strip) strip.style.display = rec ? 'block' : 'none';
+    if (rec) {
+      $('#s3 .review-head b').textContent = '申请进度 · ' + rec.no;
+      $('#s3 .review-head + div').textContent = typeText('store', rec.type) + ' · ' + rec.time + ' 提交';
+    }
+    var s3Text = $('#s3 .detail-status-pending');
+    if (s3Text) {
+      s3Text.textContent = rec ? typeText('store', rec.type) + '（审核中）' : s.status;
+      s3Text.hidden = !rec;
+    }
+  }
+
+  /* 商品列表 */
+  function renderProducts() {
+    products.forEach(function (p) {
+      var row = $('.prod[data-id="' + p.id + '"]'); if (!row) return;
+      var status = $('.prod-status', row), act = $('.prod-act', row), check = $('.check', row);
+      status.textContent = p.status;
+      status.className = 'pill prod-status ' + (p.status === '在售' ? 'green' : 'gray');
+      act.removeAttribute('data-act'); act.removeAttribute('data-id');
+      if (p.pending) {
+        state.selected[p.id] = false;
+        act.textContent = typeText('product', p.pending).replace('申请', '') + '审核中';
+        act.className = 'prod-act pending';
+      } else {
+        act.textContent = p.status === '在售' ? '申请下架' : '申请上架';
+        act.className = 'prod-act clickable';
+        act.setAttribute('data-act', 'open-product-apply');
+        act.setAttribute('data-id', p.id);
+      }
+      if (check) {
+        check.classList.toggle('disabled', !!p.pending);
+        check.classList.toggle('clickable', !p.pending);
+        check.classList.toggle('on', !p.pending && !!state.selected[p.id]);
+      }
+    });
+    var n = Object.keys(state.selected).filter(function (k) { return state.selected[k]; }).length;
+    $('#batchCount').textContent = '已选 ' + n + ' 件商品';
+    $('.batch-bar').style.display = n ? 'flex' : 'none';
+    $('#prodCount').textContent = '共 ' + products.length + ' 件';
+  }
+
+  /* 申请表单 */
+  function openStoreApply(type) {
+    state.apply = { kind: 'store', type: type || (stores[state.storeKey].status === '营业中' ? 'rest' : 'open'), items: [] };
+    syncForm(); go(2);
+  }
+  function openProductApply(ids, type) {
+    var list = ids && ids.length ? ids : Object.keys(state.selected).filter(function (k) { return state.selected[k]; });
+    list = list.filter(function (id) { var p = products.filter(function (x) { return x.id === id; })[0]; return p && !p.pending; });
+    if (!list.length) { toast('请先选择商品'); return; }
+    var first = products.filter(function (p) { return p.id === list[0]; })[0];
+    state.apply = { kind: 'product', type: type || (first.status === '在售' ? 'off' : 'on'), items: list };
+    syncForm(); go(5);
+  }
+  function syncForm() {
+    var a = state.apply, form = a.kind === 'store' ? $('#s2') : $('#s5');
+    $$('.opt', form).forEach(function (el) { el.classList.remove('sel', 'disabled', 'clickable'); });
+    if (a.kind === 'product') {
+      var ps = a.items.map(function (id) { return products.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean);
+      var disabled = { off: false, on: false };
+      ps.forEach(function (p) {
+        if (p.status === '在售') disabled.on = true;
+        else disabled.off = true;
+      });
+      if (disabled[a.type]) a.type = !disabled.off ? 'off' : (!disabled.on ? 'on' : a.type);
+      $$('.opt', form).forEach(function (el) {
+        var t = el.getAttribute('data-type');
+        el.classList.toggle('disabled', !!disabled[t]);
+        el.classList.toggle('clickable', !disabled[t]);
+        el.classList.toggle('sel', !disabled[t] && t === a.type);
+      });
+      $('.prod-info b').textContent = ps.length === 1 ? ps[0].name : '已选 ' + ps.length + ' 件商品';
+      $('.prod-info .price').textContent = ps.length === 1 ? '售价 ¥' + ps[0].price : '批量申请：' + ps.slice(0, 2).map(function (p) { return p.name; }).join('、') + (ps.length > 2 ? ' 等' : '');
+      $('.codes').textContent = ps.length === 1 ? ('SPU：' + ps[0].spu + ' · SKU：' + ps[0].sku) : 'SPU/SKU 详见各商品信息';
+      $$('.opt b', form).forEach(function (el, i) { el.textContent = i === 0 ? '申请下架' : '申请上架'; });
+    } else {
+      var s = stores[state.storeKey];
+      var disabled = { rest: s.status === '休息中', open: s.status === '营业中' };
+      if (disabled[a.type]) a.type = disabled.open ? 'rest' : 'open';
+      $$('.opt', form).forEach(function (el) {
+        var t = el.getAttribute('data-type');
+        el.classList.toggle('disabled', !!disabled[t]);
+        el.classList.toggle('clickable', !disabled[t]);
+        el.classList.toggle('sel', !disabled[t] && t === a.type);
+      });
+      $$('.opt b', form).forEach(function (el, i) { el.textContent = i === 0 ? '申请休息' : '申请营业'; });
+      syncStoreSubmit();
+    }
+  }
+
+  function nextNo(prefix) {
+    state.seq += 1;
+    return prefix + ('00' + state.seq).slice(-3);
+  }
+  function nowStr() {
+    var d = new Date(), p = function (n) { return ('0' + n).slice(-2); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function submitStore() {
+    var a = state.apply, s = stores[state.storeKey];
+    if (s.pending) { toast('已有申请审核中，请先撤回'); return; }
+    var time = nowStr();
+    var rec = { id: 'r' + state.seq + 'x', no: nextNo('YY'), kind: 'store', title: '云店营业/休息申请', desc: s.name + ' · ' + typeText('store', a.type), time: time, status: '待审核', storeKey: state.storeKey, type: a.type, reason: $('#storeReason').value.trim() };
+    state.records.unshift(rec); s.pending = rec;
+    renderRecords(); renderHome(); renderDetail(); go(3, false); toast('申请已提交，等待运营审核');
+  }
+  function submitProduct() {
+    var a = state.apply;
+    var time = nowStr();
+    var names = a.items.map(function (id) { return products.filter(function (p) { return p.id === id; })[0].name; });
+    var rec = { id: 'r' + state.seq + 'x', no: nextNo('SP'), kind: 'product', title: '云店商品上/下架申请', desc: (names.length === 1 ? names[0] : names[0] + ' 等 ' + names.length + ' 件') + ' · ' + typeText('product', a.type), time: time, status: '待审核', items: a.items.slice(), type: a.type, reason: $('#productReason').value.trim() };
+    state.records.unshift(rec);
+    a.items.forEach(function (id) { var p = products.filter(function (x) { return x.id === id; })[0]; if (p) p.pending = a.type; });
+    state.selected = {}; renderProducts(); renderRecords(); go(4, false); toast('申请已提交，等待运营审核');
+  }
+  function withdrawStore() {
+    var s = stores[state.storeKey]; if (!s.pending) return;
+    s.pending.status = '已驳回';
+    s.pending = null; renderRecords(); renderDetail(); renderHome(); toast('申请已撤回'); go(1, false);
+  }
+  function withdrawProduct(id) {
+    var p = products.filter(function (x) { return x.id === id; })[0]; if (!p || !p.pending) return;
+    state.records.forEach(function (r) { if (r.kind === 'product' && r.status === '待审核' && r.items && r.items.indexOf(id) >= 0) r.status = '已驳回'; });
+    p.pending = null; renderProducts(); renderRecords(); toast('申请已撤回');
+  }
+
+  /* 申请记录 */
+  function renderRecords() {
+    var wrap = $('#recordList'); if (!wrap) return;
+    wrap.innerHTML = state.records.filter(function (r) { return state.filter === '全部' || r.status === state.filter; }).map(function (r) {
+      var cls = r.status === '待审核' ? 'amber' : r.status === '已通过' ? 'green' : 'gray';
+      var ico = r.kind === 'store' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5h16v4H4zM4 13.5h16v4H4z"/><path d="M8 8.5h2M8 15.5h2"/></svg>';
+      return '<div class="rec clickable" data-id="' + r.id + '">' +
+        '<div class="rec-top"><div class="rec-ico' + (r.kind === 'product' ? ' orange' : '') + '">' + ico + '</div><b>' + r.title + '</b><span class="pill ' + cls + ' rec-status">' + r.status + '</span></div>' +
+        '<div class="rec-title">' + esc(r.desc) + '</div>' +
+        '<div class="rec-meta mono">' + r.no + ' · ' + esc(r.time) + ' 提交<span class="chev">›</span></div></div>';
+    }).join('') || '<div style="padding:40px 0;text-align:center;color:#9aa4b1;font-size:13px">暂无' + state.filter + '的申请</div>';
+    $$('.tabs div').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-filter') === state.filter); });
+  }
+  function openRecord(id) {
+    var r = state.records.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+    var rows = [
+      ['申请单号', r.no], ['申请类型', r.title], ['申请内容', r.desc],
+      ['申请原因', r.reason || '—'], ['提交时间', r.time], ['当前状态', r.status]
+    ];
+    var actions = '<div class="btn primary clickable" data-sheet="close">关闭</div>';
+    $('#sheet').innerHTML = '<h3>' + r.title + '</h3><div class="sub">' + r.no + ' · 提交于 ' + esc(r.time) + '</div><dl>' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl><div class="sheet-actions">' + actions + '</div>';
+    $('#sheet').classList.add('on'); $('#mask').classList.add('on'); $('#sheet')._record = r;
+  }
+  function sheetAction(act) {
+    if (act === 'close') { closeSheet(); return; }
+    var r = $('#sheet')._record; if (!r) return;
+    if (act === 'withdraw') {
+      r.status = '已驳回';
+      if (r.kind === 'store' && stores[r.storeKey] && stores[r.storeKey].pending === r) stores[r.storeKey].pending = null;
+      if (r.kind === 'product' && r.items) r.items.forEach(function (id) { var p = products.filter(function (x) { return x.id === id; })[0]; if (p && p.pending) p.pending = null; });
+      toast('申请已撤回');
+    } else if (act === 'approve') {
+      r.status = '已通过';
+      if (r.kind === 'store' && stores[r.storeKey]) { stores[r.storeKey].status = r.type === 'rest' ? '休息中' : '营业中'; stores[r.storeKey].pending = null; }
+      if (r.kind === 'product' && r.items) r.items.forEach(function (id) { var p = products.filter(function (x) { return x.id === id; })[0]; if (p) { p.status = r.type === 'off' ? '已下架' : '在售'; p.pending = null; } });
+      toast('审核通过，状态已生效');
+    }
+    closeSheet(); renderRecords(); renderHome(); renderDetail(); renderProducts();
+  }
+
+  /* 事件绑定 */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act],[data-store],[data-range],[data-type],[data-check],[data-filter],[data-tab],[data-id],[data-sheet]');
+    if (!el) return;
+    if (el.hasAttribute('data-sheet')) { sheetAction(el.getAttribute('data-sheet')); return; }
+    if (el.id === 'mask') { closeSheet(); return; }
+    var storeKey = el.getAttribute('data-store');
+    if (storeKey) { state.storeKey = storeKey; renderDetail(); go(1); return; }
+    var range = el.getAttribute('data-range');
+    if (range) {
+      $$('.range-pill').forEach(function (x) { x.classList.toggle('on', x === el); });
+      $('#metricOrders').textContent = ranges[range][0]; $('#metricDone').textContent = ranges[range][1]; return;
+    }
+    var type = el.getAttribute('data-type');
+    if (type) {
+      if (el.classList.contains('disabled')) { toast('该商品状态不支持此申请类型'); return; }
+      state.apply.type = type; syncForm(); return;
+    }
+    var check = el.getAttribute('data-check');
+    if (check) {
+      var checkedProduct = products.filter(function (p) { return p.id === check; })[0];
+      if (checkedProduct && checkedProduct.pending) { toast('审核中的商品不能重复申请'); return; }
+      state.selected[check] = !state.selected[check]; renderProducts(); return;
+    }
+    var filter = el.getAttribute('data-filter');
+    if (filter) { state.filter = filter; renderRecords(); return; }
+    var tab = el.getAttribute('data-tab');
+    if (tab === 'station') { go(0, false); return; }
+    if (tab === 'mine') { renderRecords(); go(6, false); return; }
+    if (tab === 'home' || tab === 'orders') { toast(tab === 'home' ? '首页为原型占位页' : '配送订单为原型占位页'); return; }
+    var recId = el.getAttribute('data-id');
+    if (recId && $('#s6').contains(el) && el.classList.contains('rec')) { openRecord(recId); return; }
+    var act = el.getAttribute('data-act');
+    if (!act) return;
+    switch (act) {
+      case 'back': back(); break;
+      case 'open-store-apply': openStoreApply(); break;
+      case 'open-product-list': renderProducts(); go(4); break;
+      case 'open-records': renderRecords(); go(6); break;
+      case 'submit-store': submitStore(); break;
+      case 'submit-product': submitProduct(); break;
+      case 'withdraw-store': withdrawStore(); break;
+      case 'withdraw-product': withdrawProduct(el.getAttribute('data-id')); break;
+      case 'open-product-apply': openProductApply([el.getAttribute('data-id')]); break;
+      case 'batch-apply':
+        var ids = Object.keys(state.selected).filter(function (k) { return state.selected[k]; });
+        openProductApply(ids); break;
+      case 'toggle-select-all':
+        var selectable = products.filter(function (p) { return !p.pending; });
+        var all = selectable.length > 0 && selectable.every(function (p) { return state.selected[p.id]; });
+        selectable.forEach(function (p) { state.selected[p.id] = !all; });
+        renderProducts(); toast(all ? '已取消全选' : '已全选商品'); break;
+    }
+  });
+
+  renderHome(); renderDetail(); renderProducts(); renderRecords();
+})();
+</script>
+</body>
+</html>

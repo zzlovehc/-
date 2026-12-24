@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>润泽心选 APP 云店营业/休息及商品上下架申请 PRD</title>
+<style>
+:root {
+  --ff-body: "Microsoft YaHei", "SimSun", sans-serif;
+  --ff-heading: "Microsoft YaHei", "SimHei", sans-serif;
+  --fs-body: 16px;
+  --fs-h1: 20pt;
+  --fs-h2: 16pt;
+  --fs-h3: 14pt;
+  --fs-cover-title: 32pt;
+  --fs-cover-subtitle: 18pt;
+  --lh-body: 1.7;
+  --lh-heading: 1.35;
+  --fw-normal: 400;
+  --fw-bold: 700;
+  --color-text: #1F2933;
+  --color-muted: #6B7785;
+  --color-primary: #0D8189;
+  --color-primary-dark: #075C63;
+  --color-border: #D8DEE5;
+  --color-bg: #F5F7FA;
+  --color-callout-bg: #EEF7F8;
+  --color-white: #FFFFFF;
+  --page-content-width: 15.6cm;
+  --margin-page: 2.4cm;
+  --spacing-paragraph: 0.8em;
+  --spacing-section: 1.8em;
+  --spacing-block: 1.1em;
+  --spacing-cell-v: 7px;
+  --spacing-cell-h: 9px;
+  --spacing-cover-top: 5.5cm;
+  --spacing-cover-gap: 0.8cm;
+  --indent-paragraph: 2em;
+  --border-width-thin: 1px;
+  --border-width-accent: 3px;
+  --border-collapse: collapse;
+  --align-left: left;
+  --align-center: center;
+  --align-justify: justify;
+  --align-top: top;
+  --list-style-none: none;
+  --width-full: 100%;
+  --margin-auto: auto;
+  --margin-zero: 0;
+  --padding-zero: 0;
+  --display-block: block;
+}
+@page { @bottom-center { content: counter(page); } }
+@page cover { @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+body {
+  max-width: var(--page-content-width);
+  margin-left: var(--margin-auto);
+  margin-right: var(--margin-auto);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  text-align: var(--align-justify);
+  text-indent: var(--indent-paragraph);
+  margin-top: var(--margin-zero);
+  margin-bottom: var(--spacing-paragraph);
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-dark);
+  text-align: var(--align-left);
+  margin-top: var(--spacing-section);
+  margin-bottom: var(--spacing-block);
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: var(--align-left);
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-paragraph);
+}
+h3 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  text-align: var(--align-left);
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-paragraph);
+}
+ul, ol {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin-top: var(--margin-zero);
+  margin-bottom: var(--spacing-paragraph);
+  padding-left: var(--spacing-section);
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-paragraph);
+}
+table {
+  width: var(--width-full);
+  border-collapse: var(--border-collapse);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-block);
+}
+caption {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-muted);
+  text-align: var(--align-left);
+  margin-bottom: var(--spacing-paragraph);
+}
+th, td {
+  border: var(--border-width-thin) solid var(--color-border);
+  padding-top: var(--spacing-cell-v);
+  padding-bottom: var(--spacing-cell-v);
+  padding-left: var(--spacing-cell-h);
+  padding-right: var(--spacing-cell-h);
+  text-align: var(--align-left);
+  vertical-align: var(--align-top);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+}
+th {
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-dark);
+  background-color: var(--color-bg);
+}
+figure {
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-block);
+}
+figure p {
+  text-align: var(--align-center);
+  text-indent: var(--margin-zero);
+  margin-bottom: var(--spacing-paragraph);
+}
+figcaption p {
+  text-align: var(--align-center);
+  text-indent: var(--margin-zero);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+}
+.cover-kicker {
+  text-align: var(--align-center);
+  text-indent: var(--margin-zero);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-primary);
+  margin-top: var(--spacing-cover-top);
+  margin-bottom: var(--spacing-cover-gap);
+}
+.cover-title {
+  text-align: var(--align-center);
+  text-indent: var(--margin-zero);
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--spacing-cover-gap);
+}
+.cover-subtitle {
+  text-align: var(--align-center);
+  text-indent: var(--margin-zero);
+  font-family: var(--ff-body);
+  font-size: var(--fs-cover-subtitle);
+  color: var(--color-muted);
+  margin-bottom: var(--spacing-section);
+}
+.cover-meta {
+  text-align: var(--align-center);
+  text-indent: var(--margin-zero);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-muted);
+  margin-bottom: var(--spacing-paragraph);
+}
+.toc-title {
+  text-align: var(--align-center);
+  text-indent: var(--margin-zero);
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--spacing-section);
+}
+.toc-list, .toc-list ol, .toc-list ul { list-style: var(--list-style-none); }
+.toc-list li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-paragraph);
+  padding-left: var(--padding-zero);
+}
+.callout {
+  border-left: var(--border-width-accent) solid var(--color-primary);
+  background-color: var(--color-callout-bg);
+  padding-top: var(--spacing-cell-v);
+  padding-bottom: var(--spacing-cell-v);
+  padding-left: var(--spacing-cell-h);
+  padding-right: var(--spacing-cell-h);
+}
+</style>
+</head>
+<body>
+<section role="cover">
+  <p class="cover-kicker">PRODUCT REQUIREMENTS DOCUMENT</p>
+  <p class="cover-title">润泽心选 APP<br>云店营业/休息及商品上下架申请 PRD</p>
+  <p class="cover-subtitle">基于交互原型与设计图的评审稿</p>
+  <p class="cover-meta">文档版本：v1.0</p>
+  <p class="cover-meta">编写日期：2026-12-07</p>
+  <p class="cover-meta">适用范围：超级水站 · 云店详情 · 申请表单 · 商品列表 · 我的申请</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title">目录</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">一、文档信息</a></li>
+    <li><a href="#section-2">二、需求背景与目标</a>
+      <ol>
+        <li><a href="#section-2-1">（一）背景</a></li>
+        <li><a href="#section-2-2">（二）目标</a></li>
+        <li><a href="#section-2-3">（三）非目标</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-3">三、用户与角色</a></li>
+    <li><a href="#section-4">四、信息架构与页面流程</a>
+      <ol>
+        <li><a href="#section-4-1">（一）页面清单</a></li>
+        <li><a href="#section-4-2">（二）主流程</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-5">五、全局交互规则</a>
+      <ol>
+        <li><a href="#section-5-1">（一）状态与按钮映射</a></li>
+        <li><a href="#section-5-2">（二）审核中状态展示</a></li>
+        <li><a href="#section-5-3">（三）审核结果处理</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-6">六、页面详细说明</a>
+      <ol>
+        <li><a href="#section-6-1">（一）S0 超级水站首页</a></li>
+        <li><a href="#section-6-2">（二）S1 云店详情（申请入口）</a></li>
+        <li><a href="#section-6-3">（三）S2 云店营业/休息申请表单</a></li>
+        <li><a href="#section-6-4">（四）S3 云店详情（审核中状态）</a></li>
+        <li><a href="#section-6-5">（五）S4 商品列表</a></li>
+        <li><a href="#section-6-6">（六）S5 商品上/下架申请表单</a></li>
+        <li><a href="#section-6-7">（七）S6 我的申请</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-7">七、字段说明</a>
+      <ol>
+        <li><a href="#section-7-1">（一）申请记录</a></li>
+        <li><a href="#section-7-2">（二）门店与商品状态</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-8">八、验收标准</a></li>
+    <li><a href="#section-9">九、原型与测试资产</a></li>
+    <li><a href="#section-10">十、版本记录</a></li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+<h1 id="section-1">一、文档信息</h1>
+<table>
+  <thead><tr><th>项目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>文档版本</td><td>v1.0</td></tr>
+    <tr><td>编写日期</td><td>2026-12-07</td></tr>
+    <tr><td>文档状态</td><td>评审稿</td></tr>
+    <tr><td>需求来源</td><td>APP 端设计图与交互原型 prototype.html、设计源稿 design.html</td></tr>
+    <tr><td>适用范围</td><td>润泽心选 APP「超级水站」模块：云店详情、云店营业/休息申请、商品上/下架申请、我的申请</td></tr>
+    <tr><td>原型文件</td><td>outputs/app_apply_design/prototype.html</td></tr>
+    <tr><td>设计源稿</td><td>outputs/app_apply_design/design.html</td></tr>
+  </tbody>
+</table>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/00_设计总览.png" alt="设计总览" width="420"></p>
+  <figcaption><p>图 0 设计总览：超级水站首页、云店详情、两类申请表单、商品列表与我的申请。</p></figcaption>
+</figure>
+
+<h1 id="section-2">二、需求背景与目标</h1>
+<h2 id="section-2-1">（一）背景</h2>
+<p>APP 端「超级水站」聚合抖音来客、京东秒送、美团、美团闪购等多个平台的云店。云店营业状态变更、商品售卖状态变更此前缺少统一的申请入口和进度反馈：用户在详情页直接操作状态，无法体现运营审核流程，也无法在提交后查看审核进度。</p>
+<h2 id="section-2-2">（二）目标</h2>
+<ol>
+  <li>将云店营业/休息、商品上/下架统一为「申请—审核—生效」流程，审核期间保持原状态不变。</li>
+  <li>在云店详情、申请表单、商品列表三个高频入口明确展示审核中状态，避免重复提交。</li>
+  <li>提供「我的申请」统一查看申请记录、筛选状态、查看详情和关闭详情。</li>
+  <li>在手机端保证页面滚动、抽屉高度、底部导航与安全区适配。</li>
+</ol>
+<h2 id="section-2-3">（三）非目标</h2>
+<ol>
+  <li>本需求不定义真实开放平台接口、审核人配置、消息推送与 SLA。</li>
+  <li>原型中的「模拟审核通过」为演示能力，不代表真实运营后台流程。</li>
+  <li>本需求不改动总部商品库、订单、售后等后台模块。</li>
+</ol>
+
+<h1 id="section-3">三、用户与角色</h1>
+<table>
+  <thead><tr><th>角色</th><th>主要诉求</th><th>涉及页面</th></tr></thead>
+  <tbody>
+    <tr><td>水站经营者 / 店主</td><td>查看门店营业状态，发起营业/休息申请，发起商品上下架申请，查看审核进度</td><td>超级水站首页、云店详情、申请表单、商品列表、我的申请</td></tr>
+    <tr><td>运营审核人员</td><td>查看待审核申请并执行通过/驳回（原型演示）</td><td>我的申请详情抽屉</td></tr>
+    <tr><td>系统</td><td>保存申请记录，按审核结果回写门店或商品状态</td><td>全局状态管理</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-4">四、信息架构与页面流程</h1>
+<h2 id="section-4-1">（一）页面清单</h2>
+<table>
+  <thead><tr><th>编号</th><th>页面</th><th>入口</th><th>主要动作</th></tr></thead>
+  <tbody>
+    <tr><td>S0</td><td>超级水站首页</td><td>APP Tab「超级水站」</td><td>查看平台云店列表、时间范围切换、点击云店进入详情</td></tr>
+    <tr><td>S1</td><td>云店详情（申请入口）</td><td>首页云店卡片</td><td>查看门店状态、进入营业/休息申请、进入商品列表</td></tr>
+    <tr><td>S2</td><td>云店营业/休息申请表单</td><td>S1 状态按钮或「云店营业/休息申请」入口</td><td>选择申请类型、填写原因、提交申请、查看申请记录</td></tr>
+    <tr><td>S3</td><td>云店详情（审核中状态）</td><td>提交营业/休息申请后</td><td>查看审核进度、撤回申请</td></tr>
+    <tr><td>S4</td><td>商品列表</td><td>S1「云店商品上/下架申请」或「商品管理」</td><td>单品/批量选择、申请上下架、查看审核中状态</td></tr>
+    <tr><td>S5</td><td>商品上/下架申请表单</td><td>S4 商品操作或批量申请</td><td>确认商品信息、选择申请类型、填写原因、提交</td></tr>
+    <tr><td>S6</td><td>我的申请</td><td>表单页「申请记录」、底部 Tab「我的」</td><td>按状态筛选、查看详情、关闭详情、演示审核</td></tr>
+  </tbody>
+</table>
+<h2 id="section-4-2">（二）主流程</h2>
+<ol>
+  <li>用户从首页选择云店进入云店详情。</li>
+  <li>用户点击状态按钮或「云店营业/休息申请」进入表单。</li>
+  <li>系统根据门店当前状态自动选中相反方向的申请类型，并禁用相反选项。</li>
+  <li>用户填写原因并提交，生成 YY 前缀申请单，门店状态保持不变，进入审核中状态。</li>
+  <li>用户可在云店详情或「我的申请」查看进度。</li>
+  <li>审核通过后，门店状态更新为申请目标状态；驳回/撤回后，门店状态不变。</li>
+  <li>商品上下架流程同理，生成 SP 前缀申请单，审核通过后更新商品状态。</li>
+</ol>
+
+<h1 id="section-5">五、全局交互规则</h1>
+<h2 id="section-5-1">（一）状态与按钮映射</h2>
+<table>
+  <thead><tr><th>对象</th><th>当前状态</th><th>可执行申请</th><th>表单中禁选项</th></tr></thead>
+  <tbody>
+    <tr><td>云店</td><td>营业中</td><td>申请休息</td><td>申请营业</td></tr>
+    <tr><td>云店</td><td>休息中</td><td>申请营业</td><td>申请休息</td></tr>
+    <tr><td>商品</td><td>在售</td><td>申请下架</td><td>申请上架</td></tr>
+    <tr><td>商品</td><td>已下架</td><td>申请上架</td><td>申请下架</td></tr>
+  </tbody>
+</table>
+<p>禁选项视觉为半透明、不可点击；点击禁选项时给出提示且不改变已选类型。</p>
+<h2 id="section-5-2">（二）审核中状态展示</h2>
+<ol>
+  <li>云店详情：营业中且有待审核「申请休息」记录时，状态按钮隐藏，显示文本「申请休息（审核中）」；休息中且有待审核「申请营业」记录时，显示「申请营业（审核中）」。审核通过/驳回/撤回后，按门店最新状态恢复「申请休息」或「申请营业」按钮。</li>
+  <li>云店营业/休息申请表单底部：存在对应方向的待审核申请时，「提交申请」按钮隐藏，显示「申请休息（审核中）」或「申请营业（审核中）」。审核结束后恢复「提交申请」按钮。</li>
+  <li>商品列表：状态位只显示商品自身状态「在售/已下架」，不混入审核中信息；审核中商品的操作位显示「下架审核中/上架审核中」文本，隐藏申请按钮，禁止勾选与重复申请；审核通过后按最新商品状态恢复「申请上架/申请下架」按钮。</li>
+</ol>
+<h2 id="section-5-3">（三）审核结果处理</h2>
+<table>
+  <thead><tr><th>操作</th><th>申请记录状态</th><th>对象状态变化</th><th>页面反馈</th></tr></thead>
+  <tbody>
+    <tr><td>提交申请</td><td>待审核</td><td>不变</td><td>进入审核中详情，提示「申请已提交，等待运营审核」</td></tr>
+    <tr><td>撤回申请</td><td>已驳回</td><td>不变</td><td>返回云店详情，恢复按钮</td></tr>
+    <tr><td>模拟审核通过</td><td>已通过</td><td>更新为申请目标状态</td><td>提示「审核通过，状态已生效」，刷新各页面</td></tr>
+    <tr><td>关闭详情</td><td>不变</td><td>不变</td><td>仅关闭抽屉，不改变申请状态</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-6">六、页面详细说明</h1>
+<h2 id="section-6-1">（一）S0 超级水站首页</h2>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/01_云店详情_申请入口.png" alt="超级水站首页与云店详情" width="360"></p>
+  <figcaption><p>图 1 超级水站首页与云店详情入口示意。</p></figcaption>
+</figure>
+<p><strong>页面元素</strong></p>
+<ol>
+  <li>顶部状态栏、页面标题「超级水站」。</li>
+  <li>时间范围切换：今日、近 7 天、近 30 天、自定义；切换后更新订单量与完成单量指标。</li>
+  <li>云店概览：营业中门店数量统计。</li>
+  <li>云店卡片列表：展示平台 Logo、门店名称、门店类型、营业时间、营业状态标签。</li>
+</ol>
+<p><strong>交互说明</strong></p>
+<ol>
+  <li>点击任意云店卡片，记录当前云店并跳转至 S1 云店详情。</li>
+  <li>时间范围切换仅更新演示指标，不改变云店数据。</li>
+  <li>底部 Tab「超级水站」返回首页；「配送订单」「首页」为原型占位提示。</li>
+</ol>
+
+<h2 id="section-6-2">（二）S1 云店详情（申请入口）</h2>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/01_云店详情_申请入口.png" alt="云店详情申请入口" width="360"></p>
+  <figcaption><p>图 2 云店详情正常态：营业中门店显示「申请休息」。</p></figcaption>
+</figure>
+<p><strong>页面元素</strong></p>
+<ol>
+  <li>顶部渐变卡片：平台、门店名称、营业时间、当前营业状态。</li>
+  <li>状态操作区：状态圆点与状态文字；右侧为状态申请按钮或审核中文本。</li>
+  <li>经营申请入口：「云店营业/休息申请」「云店商品上/下架申请」。</li>
+  <li>单店经营与管理：商品管理、订单管理入口。</li>
+  <li>底部四栏 Tab。</li>
+</ol>
+<p><strong>交互说明</strong></p>
+<ol>
+  <li>营业中显示「申请休息」，点击后进入 S2，并默认选中「申请休息」。</li>
+  <li>休息中显示「申请营业」，点击后进入 S2，并默认选中「申请营业」。</li>
+  <li>存在对应方向待审核申请时，按钮替换为审核中文本；文本不可点击。</li>
+  <li>点击「云店营业/休息申请」进入 S2；点击「云店商品上/下架申请」或「商品管理」进入 S4。</li>
+</ol>
+
+<h2 id="section-6-3">（三）S2 云店营业/休息申请表单</h2>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/02_营业休息申请表单.png" alt="营业休息申请表单" width="360"></p>
+  <figcaption><p>图 3 云店营业/休息申请表单：类型禁选、原因输入、底部提交区。</p></figcaption>
+</figure>
+<p><strong>页面元素</strong></p>
+<ol>
+  <li>门店信息卡：平台 Logo、门店名称、平台与营业时间、当前营业状态。</li>
+  <li>申请类型：申请休息 / 申请营业，两个单选项。</li>
+  <li>申请原因：选填，多行文本域。</li>
+  <li>提示文案：提交后进入运营审核，审核期间保持当前营业状态。</li>
+  <li>底部操作栏：取消、提交申请；存在待审核申请时显示审核中文本。</li>
+</ol>
+<table>
+  <thead><tr><th>字段</th><th>必填</th><th>规则</th></tr></thead>
+  <tbody>
+    <tr><td>门店信息</td><td>展示</td><td>随所选云店动态更新，不可编辑</td></tr>
+    <tr><td>申请类型</td><td>是</td><td>默认选中与当前状态相反的方向；相反选项禁用</td></tr>
+    <tr><td>申请原因</td><td>否</td><td>文本域，提交后写入申请记录</td></tr>
+    <tr><td>提交按钮</td><td>—</td><td>有待审核申请时隐藏并替换为审核中文本</td></tr>
+  </tbody>
+</table>
+<p><strong>交互说明</strong></p>
+<ol>
+  <li>点击「取消」返回上一页。</li>
+  <li>点击禁选项不生效，并提示「该门店状态不支持此申请类型」。</li>
+  <li>点击「提交申请」生成 YY 申请单，写入申请记录并跳转 S3。</li>
+  <li>提交后门店状态不变，等待运营审核。</li>
+  <li>点击右上角「申请记录」进入 S6。</li>
+</ol>
+
+<h2 id="section-6-4">（四）S3 云店详情（审核中状态）</h2>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/03_云店详情_审核中.png" alt="云店详情审核中" width="360"></p>
+  <figcaption><p>图 4 云店详情审核中态：状态行显示审核中文本，下方展示申请进度。</p></figcaption>
+</figure>
+<p><strong>页面元素</strong></p>
+<ol>
+  <li>门店状态仍为原状态，右侧显示「申请休息（审核中）」或「申请营业（审核中）」。</li>
+  <li>申请进度卡：申请单号、申请内容、提交时间、三步进度（提交申请—运营审核—状态生效）。</li>
+  <li>撤回申请入口。</li>
+  <li>经营申请入口：「云店营业/休息申请」显示当前有 1 条申请审核中。</li>
+</ol>
+<p><strong>交互说明</strong></p>
+<ol>
+  <li>点击「撤回申请」将申请置为已驳回，返回 S1，并恢复状态按钮。</li>
+  <li>审核期间门店状态不变，通过后由运营回写状态。</li>
+  <li>点击底部 Tab 可进入首页或我的申请。</li>
+</ol>
+
+<h2 id="section-6-5">（五）S4 商品列表</h2>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/04_商品列表_上下架申请入口.png" alt="商品列表" width="360"></p>
+  <figcaption><p>图 5 商品列表：商品状态与申请按钮分离，审核中以文本展示。</p></figcaption>
+</figure>
+<p><strong>页面元素</strong></p>
+<ol>
+  <li>顶部门店信息条：当前云店、营业时间、营业状态。</li>
+  <li>列表标题「商品列表」与商品总数。</li>
+  <li>商品卡片：商品图、名称、售价、SPU/SKU、状态标签、操作按钮、勾选框。</li>
+  <li>批量操作栏：全选、已选数量、批量申请上架/下架。</li>
+</ol>
+<p><strong>交互说明</strong></p>
+<ol>
+  <li>在售商品的按钮为「申请下架」；已下架商品的按钮为「申请上架」。</li>
+  <li>审核中商品：状态位仍显示原状态；按钮位显示「下架审核中/上架审核中」文本，不可点击；勾选框禁用。</li>
+  <li>点击非审核中商品的申请按钮，进入 S5，并默认选中相反方向。</li>
+  <li>勾选商品后出现批量操作栏；批量申请自动跳过审核中商品。</li>
+  <li>批量混合状态申请时，表单中禁用所有与任一商品当前状态冲突的申请类型。</li>
+</ol>
+
+<h2 id="section-6-6">（六）S5 商品上/下架申请表单</h2>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/05_商品上下架申请表单.png" alt="商品上下架申请表单" width="360"></p>
+  <figcaption><p>图 6 商品上/下架申请表单：单品或批量商品信息、申请类型、原因。</p></figcaption>
+</figure>
+<p><strong>页面元素</strong></p>
+<ol>
+  <li>商品信息区：单品显示名称、售价、SPU/SKU；批量显示已选件数与前两件商品名称。</li>
+  <li>申请类型：申请下架 / 申请上架，按商品当前状态自动禁用相反项。</li>
+  <li>申请原因：选填。</li>
+  <li>底部操作栏：取消、提交申请。</li>
+</ol>
+<p><strong>交互说明</strong></p>
+<ol>
+  <li>在售商品默认选中「申请下架」，「申请上架」禁用；已下架商品反之。</li>
+  <li>点击禁选项提示且不改变选择。</li>
+  <li>提交后生成 SP 申请单，商品状态不变，返回 S4，并展示审核中文本。</li>
+  <li>提交时清空当前勾选状态。</li>
+</ol>
+
+<h2 id="section-6-7">（七）S6 我的申请</h2>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/07_手机端_我的申请列表.png" alt="我的申请列表" width="360"></p>
+  <figcaption><p>图 7 手机端「我的申请」列表：状态筛选与卡片列表。</p></figcaption>
+</figure>
+<figure>
+  <p><img src="C:/Users/liuch/Desktop/润泽心选workbuddy/outputs/app_apply_design/08_手机端_申请详情.png" alt="申请详情" width="360"></p>
+  <figcaption><p>图 8 手机端申请详情抽屉：仅保留关闭按钮。</p></figcaption>
+</figure>
+<p><strong>页面元素</strong></p>
+<ol>
+  <li>状态筛选：全部、待审核、已通过、已驳回。</li>
+  <li>申请记录卡片：图标、申请标题、申请内容、状态标签、申请单号、提交时间。</li>
+  <li>详情抽屉：申请单号、申请类型、申请内容、申请原因、提交时间、当前状态、关闭按钮。</li>
+</ol>
+<p><strong>交互说明</strong></p>
+<ol>
+  <li>点击状态标签切换筛选，列表仅展示对应状态记录。</li>
+  <li>点击记录卡片打开详情抽屉。</li>
+  <li>待审核详情底部只有「关闭」按钮；点击关闭仅收起抽屉，不改变申请状态。</li>
+  <li>原型演示可在详情中注入审核操作：通过后更新对应门店/商品状态，撤回后保持原状态。</li>
+  <li>手机端：内容区可滚动；抽屉最大高度 82dvh；底部按钮吸底；适配安全区。</li>
+</ol>
+
+<h1 id="section-7">七、字段说明</h1>
+<h2 id="section-7-1">（一）申请记录</h2>
+<table>
+  <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>id</td><td>字符串</td><td>记录唯一标识，演示数据为 r1、r2 等</td></tr>
+    <tr><td>no</td><td>字符串</td><td>申请单号，云店类 YY 前缀，商品类 SP 前缀</td></tr>
+    <tr><td>kind</td><td>枚举</td><td>store 云店营业/休息、product 商品上/下架</td></tr>
+    <tr><td>title</td><td>字符串</td><td>申请标题</td></tr>
+    <tr><td>desc</td><td>字符串</td><td>申请内容摘要</td></tr>
+    <tr><td>time</td><td>字符串</td><td>提交时间，格式 YYYY-MM-DD HH:mm</td></tr>
+    <tr><td>status</td><td>枚举</td><td>待审核 / 已通过 / 已驳回</td></tr>
+    <tr><td>storeKey</td><td>字符串</td><td>云店类申请关联的门店标识</td></tr>
+    <tr><td>type</td><td>枚举</td><td>云店：rest/open；商品：off/on</td></tr>
+    <tr><td>items</td><td>数组</td><td>商品类申请关联的商品 ID 列表</td></tr>
+    <tr><td>reason</td><td>字符串</td><td>申请原因，选填</td></tr>
+  </tbody>
+</table>
+<h2 id="section-7-2">（二）门店与商品状态</h2>
+<table>
+  <thead><tr><th>对象</th><th>状态字段</th><th>枚举</th><th>审核中字段</th></tr></thead>
+  <tbody>
+    <tr><td>云店</td><td>status</td><td>营业中 / 休息中</td><td>pending：待审核申请记录</td></tr>
+    <tr><td>商品</td><td>status</td><td>在售 / 已下架</td><td>pending：off / on</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-8">八、验收标准</h1>
+<ol>
+  <li>云店详情：营业中 + 休息审核中显示「申请休息（审核中）」，按钮不可点击；休息中 + 营业审核中显示「申请营业（审核中）」。</li>
+  <li>云店详情与表单底部：审核通过/驳回/撤回后，按钮与文本按最新状态正确切换。</li>
+  <li>申请表单：营业中禁选申请营业、休息中禁选申请休息；在售禁选申请上架、已下架禁选申请下架；禁选项点击无效。</li>
+  <li>商品列表：状态位始终只显示商品状态；审核中商品按钮位显示文本且不可勾选、不可重复申请。</li>
+  <li>我的申请：待审核详情仅有「关闭」按钮，关闭不改变状态；筛选与列表一致。</li>
+  <li>提交申请后对象状态不变，审核通过后才回写目标状态。</li>
+  <li>手机端：页面无横向溢出，内容区可滚动，抽屉可滚动且底部按钮可见。</li>
+  <li>原型专项测试 test_prototype.js 全部通过，无运行时错误。</li>
+</ol>
+
+<h1 id="section-9">九、原型与测试资产</h1>
+<table>
+  <thead><tr><th>类型</th><th>路径</th></tr></thead>
+  <tbody>
+    <tr><td>交互原型</td><td>outputs/app_apply_design/prototype.html</td></tr>
+    <tr><td>设计源稿</td><td>outputs/app_apply_design/design.html</td></tr>
+    <tr><td>设计总览图</td><td>outputs/app_apply_design/00_设计总览.png</td></tr>
+    <tr><td>云店详情图</td><td>outputs/app_apply_design/01_云店详情_申请入口.png、03_云店详情_审核中.png</td></tr>
+    <tr><td>申请表单图</td><td>outputs/app_apply_design/02_营业休息申请表单.png、05_商品上下架申请表单.png</td></tr>
+    <tr><td>商品列表图</td><td>outputs/app_apply_design/04_商品列表_上下架申请入口.png</td></tr>
+    <tr><td>我的申请图</td><td>outputs/app_apply_design/06_我的申请.png、07_手机端_我的申请列表.png、08_手机端_申请详情.png</td></tr>
+    <tr><td>原型测试脚本</td><td>/tmp/rztest/test_prototype.js</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-10">十、版本记录</h1>
+<table>
+  <thead><tr><th>版本</th><th>日期</th><th>变更说明</th></tr></thead>
+  <tbody>
+    <tr><td>v1.0</td><td>2026-12-07</td><td>基于交互原型与设计图形成首版 PRD，纳入审核中状态展示、审核结果回写与手机端适配说明。</td></tr>
+  </tbody>
+</table>
+<p>本 PRD 作为研发、测试与设计的评审依据，后续变更需同步更新原型与设计稿版本。</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,1482 @@
+{
+  "datasource": "xinxuan",
+  "database": "rzstar_ts_core",
+  "table": "mitem",
+  "columns": [
+    {
+      "name": "ItemID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": "商品id"
+    },
+    {
+      "name": "version",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "CompanyID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "门店商户ID，与商户表syscompany相关联"
+    },
+    {
+      "name": "ItemCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "商品编码"
+    },
+    {
+      "name": "ItemName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "商品名称"
+    },
+    {
+      "name": "ItemTypeCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "商品当前分类编码"
+    },
+    {
+      "name": "ItemTypefCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "商品完整分类编码"
+    },
+    {
+      "name": "ItemType",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "IsActive",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否启用，0否1是"
+    },
+    {
+      "name": "Details",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "款式说明"
+    },
+    {
+      "name": "ModifiedBy",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "更新人"
+    },
+    {
+      "name": "SalePrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "零售价"
+    },
+    {
+      "name": "QrCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品码"
+    },
+    {
+      "name": "SaleQty",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "商品销量"
+    },
+    {
+      "name": "InvQty",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "库存数量"
+    },
+    {
+      "name": "HeadImage",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品图片"
+    },
+    {
+      "name": "HimgWidth",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "商品图片-宽度"
+    },
+    {
+      "name": "HimgHeight",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "商品图片-高度"
+    },
+    {
+      "name": "IsHot",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否推荐"
+    },
+    {
+      "name": "GroupID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "品牌商ID，与品牌商表sysgroup表关联"
+    },
+    {
+      "name": "AgencyItemID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "代销商品ID"
+    },
+    {
+      "name": "IsOpen",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "商城公开，0否1是"
+    },
+    {
+      "name": "IsStock",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "库存物料，0否1是"
+    },
+    {
+      "name": "IsMaterial",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "订货物料，0否1是"
+    },
+    {
+      "name": "IsSaleItem",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "销售物料，0否1是"
+    },
+    {
+      "name": "IsPurchase",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否是采购商品"
+    },
+    {
+      "name": "Supplier",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "供应商"
+    },
+    {
+      "name": "SupplierID",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "供应商id"
+    },
+    {
+      "name": "SpecType",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "商品规格维度 0 (无规格) 1(有规格属性一) 2(有规格属性一和规格属性二)"
+    },
+    {
+      "name": "X5PicDoc",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "上传图片"
+    },
+    {
+      "name": "BrandCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "品牌编码"
+    },
+    {
+      "name": "BrandName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "品牌名称"
+    },
+    {
+      "name": "CostPrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "成本价"
+    },
+    {
+      "name": "Orgin",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "产地"
+    },
+    {
+      "name": "Trademark",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商标"
+    },
+    {
+      "name": "Unit",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "单位"
+    },
+    {
+      "name": "ManagStyleCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "管理方式编码"
+    },
+    {
+      "name": "ManagStyleName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "管理方式名称"
+    },
+    {
+      "name": "Spec1ID",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "规格一"
+    },
+    {
+      "name": "Spec2ID",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "规格二"
+    },
+    {
+      "name": "CreateDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "创建时间"
+    },
+    {
+      "name": "UpdateDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "修改时间"
+    },
+    {
+      "name": "Creator",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "创建人"
+    },
+    {
+      "name": "CreatorName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "创建人"
+    },
+    {
+      "name": "remark",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "备注"
+    },
+    {
+      "name": "UnitName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "单位名称"
+    },
+    {
+      "name": "isMutiSpec",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否多规格"
+    },
+    {
+      "name": "BarCodes",
+      "type": "varchar(5000)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "sku"
+    },
+    {
+      "name": "SalePriceRange",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "零售价"
+    },
+    {
+      "name": "MTypeCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "主分类编码"
+    },
+    {
+      "name": "MTypeName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "主分类名称"
+    },
+    {
+      "name": "ShareInfo",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "分享简介"
+    },
+    {
+      "name": "SeriesCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "系列编码"
+    },
+    {
+      "name": "SeriesName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "系列名称"
+    },
+    {
+      "name": "PreferredSupplierCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "首选供应商编码"
+    },
+    {
+      "name": "PreferredSupplierName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "首选供应商名称"
+    },
+    {
+      "name": "CostPriceRange",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "成本价"
+    },
+    {
+      "name": "ServiceProject",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "服务项目"
+    },
+    {
+      "name": "InDate",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "SearchIndexUpdateTime",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "搜索引擎更新时间"
+    },
+    {
+      "name": "IsUniqueCode",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "唯一码开关"
+    },
+    {
+      "name": "SearchStatus",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "IsAllComp",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否所有商户"
+    },
+    {
+      "name": "ItemFullName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "SpecCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "规格说明"
+    },
+    {
+      "name": "AsUnitCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "AsUnitName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "TaxRate",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "LAENG",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "BREIT",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "HOEHE",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "K3Code",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ItemVersion",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ShelfLife",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ApNumber",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ItemSeason",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ItemSeasonName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "XLinCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "StoreID",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "StoreCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ApprovalID",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ApprovalName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ApprovalDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ApprovalStatus",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ApprovalStatusName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ApprovalMemo",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "ItemPrCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "StoreName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "StockCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "SRCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "SCCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "CVCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "EMCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "OutCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "无数据字段"
+    },
+    {
+      "name": "VOLUM",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "体积"
+    },
+    {
+      "name": "IsBatch",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否开启批次管理 1是0否"
+    },
+    {
+      "name": "IsPrints",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否开启不干胶"
+    },
+    {
+      "name": "Puritem",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "采购物料"
+    },
+    {
+      "name": "Purunit",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "采购单位"
+    },
+    {
+      "name": "IsAddTask",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否已同步OpenSearch搜索引擎，取值：0 - 否，1 - 是"
+    },
+    {
+      "name": "AddTaskupDateTime",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "已同步时间"
+    },
+    {
+      "name": "UnitCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位编码"
+    },
+    {
+      "name": "IsNegativeStock",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "负库存开关"
+    },
+    {
+      "name": "IsNeedItem",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "要货物料"
+    },
+    {
+      "name": "MaterialMsg",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订货摘要"
+    },
+    {
+      "name": "GbCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "国际码"
+    },
+    {
+      "name": "Season",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "季节"
+    },
+    {
+      "name": "Promotion",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "销售类别"
+    },
+    {
+      "name": "ItemTypefName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品分类名称"
+    },
+    {
+      "name": "item_alias_f_name",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "完整分类别名"
+    },
+    {
+      "name": "ItemTypeID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": "MUL",
+      "comment": "商品分类ID"
+    },
+    {
+      "name": "ItemTypeIsActive",
+      "type": "tinyint(3) unsigned",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "分类是否启用 1 - 启用，0 - 停用"
+    },
+    {
+      "name": "ItemTypeIsOpen",
+      "type": "tinyint(3) unsigned",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "分类是否商城公开 1 - 启用，0 - 停用"
+    },
+    {
+      "name": "ItemTypeGuideOpen",
+      "type": "tinyint(3) unsigned",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "分类是否导购端公开 1 - 启用，0 - 停用"
+    },
+    {
+      "name": "unit_group_id",
+      "type": "bigint(20) unsigned",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位组标识"
+    },
+    {
+      "name": "unit_group_name",
+      "type": "varchar(255)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位组名称"
+    },
+    {
+      "name": "unit_group_start",
+      "type": "smallint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位组是否启用 1 - 启用，0 - 停用"
+    },
+    {
+      "name": "validity_period",
+      "type": "smallint(6)",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "有效期"
+    },
+    {
+      "name": "conditions_user",
+      "type": "smallint(1)",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "使用条件"
+    },
+    {
+      "name": "service_period",
+      "type": "smallint(10)",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "服务有效期，即有效天数"
+    },
+    {
+      "name": "service_limit",
+      "type": "tinyint(3) unsigned",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "使用条件，是否允许跨店使用：1 - 是、0 - 否"
+    },
+    {
+      "name": "mall_alias",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商城商品别名"
+    },
+    {
+      "name": "CostTypeCode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "成本类型编码"
+    },
+    {
+      "name": "CostTypeName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "成本类型名称"
+    },
+    {
+      "name": "MemberRightsProject",
+      "type": "smallint(5) unsigned",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "会员权益项目  1启用"
+    },
+    {
+      "name": "EquityType",
+      "type": "smallint(5) unsigned",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "权益类型 1 -实体卡券 2-优惠券 3-会员服务"
+    },
+    {
+      "name": "AssociatedId",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "关联项目Id"
+    },
+    {
+      "name": "AssociatedName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "关联项目名称"
+    },
+    {
+      "name": "Weighing",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否为称重物料 1是0否"
+    },
+    {
+      "name": "combination",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否自定义规格组合 1是 0否"
+    },
+    {
+      "name": "RightsGroupsId",
+      "type": "bigint(20) unsigned",
+      "nullable": false,
+      "default": "0",
+      "key": "MUL",
+      "comment": "权限组id"
+    },
+    {
+      "name": "RightsGroupsCode",
+      "type": "varchar(20)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "权限组编码"
+    },
+    {
+      "name": "RightsGroupsName",
+      "type": "varchar(50)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "权限组名称"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": "品牌ID，与sysgroup表关联"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "分库标识"
+    },
+    {
+      "name": "is_open_order_item_attr",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "启用订单属性- 行业属性"
+    },
+    {
+      "name": "is_open_unique_code_attr",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "启用唯一码属性- 行业属性"
+    },
+    {
+      "name": "order_mall_alias",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "订货商城别名"
+    },
+    {
+      "name": "associated_value",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "会员权益项目 附加值（权益天数）"
+    },
+    {
+      "name": "b2b_detail",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订货描述"
+    },
+    {
+      "name": "is_open_b2b_detail",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "开启订货描述"
+    },
+    {
+      "name": "is_open_b2b_image",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "开启订货场景特殊主图"
+    },
+    {
+      "name": "video_url",
+      "type": "varchar(128)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "视频地址"
+    },
+    {
+      "name": "unique_code_type",
+      "type": "tinyint(2)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "唯一码管理类型，0出入库，1仅出库"
+    },
+    {
+      "name": "item_details",
+      "type": "varchar(1000)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "产品说明"
+    },
+    {
+      "name": "is_open_share_words",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "开启商品分享话术"
+    },
+    {
+      "name": "is_open_sales_words",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "开启商品销售话术"
+    },
+    {
+      "name": "share_words",
+      "type": "longtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "sales_words",
+      "type": "mediumtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品销售话术"
+    },
+    {
+      "name": "is_production_materials",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "生产物料标记;0:否,1:是"
+    },
+    {
+      "name": "bind_status",
+      "type": "tinyint(4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "绑定状态"
+    },
+    {
+      "name": "input_tax_rate",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "进项税税率"
+    },
+    {
+      "name": "output_tax_rate",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "销项税税率"
+    },
+    {
+      "name": "tax_type_code",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "税收分类编码"
+    },
+    {
+      "name": "zero_tax_mark",
+      "type": "tinyint(4)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "零税率标识 0非零税率、1免税、2不征税、3普通零税率"
+    },
+    {
+      "name": "product_label_str",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品标签"
+    },
+    {
+      "name": "is_market_plan",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "套餐活动项目开关;0:否,1:是"
+    },
+    {
+      "name": "plan_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "促销ID，与rb_marketplan表关联"
+    },
+    {
+      "name": "plan_name",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "促销名称，与rb_marketplan表关联"
+    },
+    {
+      "name": "ingredient",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "配料"
+    },
+    {
+      "name": "is_ingredient",
+      "type": "tinyint(2)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否开启配料说明"
+    },
+    {
+      "name": "sweet_level",
+      "type": "tinyint(4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "甜度级别"
+    },
+    {
+      "name": "is_sweet_level",
+      "type": "tinyint(2)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否开启甜度级别"
+    },
+    {
+      "name": "sESField01",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "规格一别名"
+    },
+    {
+      "name": "sESField02",
+      "type": "varchar(200)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "规格二别名"
+    },
+    {
+      "name": "is_b2b_order_return_material",
+      "type": "tinyint(3)",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "订货退货物料，0否1是"
+    },
+    {
+      "name": "is_b2b_return_material",
+      "type": "tinyint(3)",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "订货退货物料，0否1是"
+    },
+    {
+      "name": "batch_type",
+      "type": "tinyint(2)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "批次管理类型，0出入库，1仅出库"
+    },
+    {
+      "name": "is_unpacking",
+      "type": "tinyint(2)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否拆包物料 0否1是"
+    },
+    {
+      "name": "sys_change_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": "最后修改时间"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "ItemID",
+        "group_id"
+      ]
+    },
+    {
+      "name": "idx_seriesCode",
+      "unique": false,
+      "columns": [
+        "SeriesCode"
+      ]
+    },
+    {
+      "name": "idx_MTypeCode",
+      "unique": false,
+      "columns": [
+        "MTypeCode"
+      ]
+    },
+    {
+      "name": "idx_groupID",
+      "unique": false,
+      "columns": [
+        "group_id"
+      ]
+    },
+    {
+      "name": "ItemCode_groupID",
+      "unique": false,
+      "columns": [
+        "group_id",
+        "ItemCode"
+      ]
+    },
+    {
+      "name": "idx_PreferredSupplierCode",
+      "unique": false,
+      "columns": [
+        "PreferredSupplierCode"
+      ]
+    },
+    {
+      "name": "idx_RightsGroupsId",
+      "unique": false,
+      "columns": [
+        "RightsGroupsId"
+      ]
+    },
+    {
+      "name": "idx_groupid_dbkey_isactive_itemtypeisactive",
+      "unique": false,
+      "columns": [
+        "group_id",
+        "db_key",
+        "IsActive",
+        "ItemTypeIsActive"
+      ]
+    },
+    {
+      "name": "idx_ItemName",
+      "unique": false,
+      "columns": [
+        "ItemName"
+      ]
+    },
+    {
+      "name": "idx_itemcode",
+      "unique": false,
+      "columns": [
+        "ItemCode"
+      ]
+    },
+    {
+      "name": "idx_BrandCode",
+      "unique": false,
+      "columns": [
+        "BrandCode"
+      ]
+    },
+    {
+      "name": "idx_groupid_dbkey_isopen_itemtypeIsopen",
+      "unique": false,
+      "columns": [
+        "group_id",
+        "db_key",
+        "IsOpen",
+        "ItemTypeIsOpen"
+      ]
+    },
+    {
+      "name": "IDX_ItemTypeId",
+      "unique": false,
+      "columns": [
+        "ItemTypeID"
+      ]
+    },
+    {
+      "name": "idx_ItemTypefCode",
+      "unique": false,
+      "columns": [
+        "ItemTypefCode"
+      ]
+    },
+    {
+      "name": "idx_itemTypeCode",
+      "unique": false,
+      "columns": [
+        "ItemTypeCode"
+      ]
+    }
+  ]
+}

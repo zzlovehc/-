@@ -1,0 +1,248 @@
+{
+  "datasource": "xinxuan",
+  "database": "rzstar_ts_core",
+  "table": "dock_order_push_detail",
+  "columns": [
+    {
+      "name": "id",
+      "type": "bigint(20) unsigned",
+      "nullable": false,
+      "default": null,
+      "key": "PRI",
+      "comment": "id"
+    },
+    {
+      "name": "task_id",
+      "type": "bigint(20)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "任务id"
+    },
+    {
+      "name": "dock_order_id",
+      "type": "varchar(50)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "对接订单ID"
+    },
+    {
+      "name": "order_id",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单ID"
+    },
+    {
+      "name": "order_no",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单编号"
+    },
+    {
+      "name": "type_code",
+      "type": "tinyint(6)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "传输类型编码"
+    },
+    {
+      "name": "execute_status",
+      "type": "tinyint(6)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "execute_result",
+      "type": "longtext",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "处理结果"
+    },
+    {
+      "name": "execute_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "执行时间"
+    },
+    {
+      "name": "retry_count",
+      "type": "int(10)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "重试次数"
+    },
+    {
+      "name": "finish",
+      "type": "tinyint(6)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否结束"
+    },
+    {
+      "name": "next_retry_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "下次重试时间"
+    },
+    {
+      "name": "push_json",
+      "type": "longtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "传输json"
+    },
+    {
+      "name": "original_push_json",
+      "type": "longtext",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "初始请求参数"
+    },
+    {
+      "name": "delete_flag",
+      "type": "tinyint(1)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否删除标志"
+    },
+    {
+      "name": "company_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "门店id"
+    },
+    {
+      "name": "company_name",
+      "type": "varchar(200)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "门店名称"
+    },
+    {
+      "name": "create_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "创建人标识"
+    },
+    {
+      "name": "create_name",
+      "type": "varchar(50)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "创建人"
+    },
+    {
+      "name": "create_date",
+      "type": "datetime",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "创建时间"
+    },
+    {
+      "name": "modify_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "修改人标识"
+    },
+    {
+      "name": "modify_name",
+      "type": "varchar(50)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "修改人"
+    },
+    {
+      "name": "modify_date",
+      "type": "datetime",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "修改时间"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "品牌商标识，与sysgroup关联"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": false,
+      "default": null,
+      "key": null,
+      "comment": "db_key"
+    },
+    {
+      "name": "sys_change_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": "最后修改时间"
+    },
+    {
+      "name": "push_client",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "push_version",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "user_data_json",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "id"
+      ]
+    }
+  ]
+}

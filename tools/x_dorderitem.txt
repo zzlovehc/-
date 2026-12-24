@@ -1,0 +1,809 @@
+{
+  "datasource": "xinxuan",
+  "database": "rzstar_ts_core",
+  "table": "dorderitem",
+  "columns": [
+    {
+      "name": "ID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": null
+    },
+    {
+      "name": "version",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "版本号"
+    },
+    {
+      "name": "OrderID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": "MUL",
+      "comment": "关联dorder 订单id"
+    },
+    {
+      "name": "ItemID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "关联mitem商品 商品id"
+    },
+    {
+      "name": "ItemCode",
+      "type": "varchar(30)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "关联商品mitem 商品编码"
+    },
+    {
+      "name": "ItemName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "关联mitem商品 商品名称"
+    },
+    {
+      "name": "ItemType",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品分类"
+    },
+    {
+      "name": "HeadImage",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品图片路径"
+    },
+    {
+      "name": "HimgWidth",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "商品图片宽度"
+    },
+    {
+      "name": "HimgHeight",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "商品图片高度"
+    },
+    {
+      "name": "SpecID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "关联mitemSpec 商品规格表 规格id"
+    },
+    {
+      "name": "SpecName",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品规格名称"
+    },
+    {
+      "name": "SalePrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品档案价"
+    },
+    {
+      "name": "SpecPrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品规格价"
+    },
+    {
+      "name": "DealPrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品实际价"
+    },
+    {
+      "name": "TotalMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "行金额"
+    },
+    {
+      "name": "Quantity",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "商品数量"
+    },
+    {
+      "name": "RefundQuantity",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "退货数量"
+    },
+    {
+      "name": "DeliveryQuantity",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "已配送数量"
+    },
+    {
+      "name": "DeliveryStatus",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "配送状态 Y - 配送, N - 未配送,B - 部分配送"
+    },
+    {
+      "name": "DeliveryDate",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "配送时间"
+    },
+    {
+      "name": "InstallStatus",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "安装状态， Y  - 已安装， N - 未安装"
+    },
+    {
+      "name": "InstallDate",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "安装时间"
+    },
+    {
+      "name": "IsComment",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "是否已经评论， Y - 是，N - 否"
+    },
+    {
+      "name": "Taste",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "标签数据 json格式"
+    },
+    {
+      "name": "Remark",
+      "type": "varchar(250)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "备注"
+    },
+    {
+      "name": "IsCheck",
+      "type": "varchar(1)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "未使用(未知用途)"
+    },
+    {
+      "name": "MDiscountMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "折扣金额"
+    },
+    {
+      "name": "SkuBarcode",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "sku码"
+    },
+    {
+      "name": "CostPrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "成本价"
+    },
+    {
+      "name": "MemberPrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "会员价"
+    },
+    {
+      "name": "ListPrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "价格清单价"
+    },
+    {
+      "name": "RealPrice",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品订单实付金额(单价)"
+    },
+    {
+      "name": "TotalRealPrice",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品订单实付金额(小计)"
+    },
+    {
+      "name": "MemberIntegral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "赠送会员积分"
+    },
+    {
+      "name": "PlanID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "应用促销id"
+    },
+    {
+      "name": "PlanTitle",
+      "type": "varchar(500)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "应用促销名称"
+    },
+    {
+      "name": "SPType",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "促销规则类型编码 :buyGive(\"满赠\"),buyDown(\"满减\"),buyDiscount(\"满折\"),buyAddPrice(\"加价购\"),\n\t\tbuySecond(\"N件折\"),buyExempt(\"满免\"),buySpecial(\"特价\"),buyMember(\"会员优惠\"),buySuit(\"套餐\"),orderGive(\"满赠\"),orderDown(\"满减\"),orderDiscount(\"满折\"),orderAddPrice(\"加价购\"),lineDiscount(\"优惠\")"
+    },
+    {
+      "name": "SPTypeName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "促销规则类型名称 : buyGive(\"满赠\"),buyDown(\"满减\"),buyDiscount(\"满折\"),buyAddPrice(\"加价购\"),\n\t\tbuySecond(\"N件折\"),buyExempt(\"满免\"),buySpecial(\"特价\"),buyMember(\"会员优惠\"),buySuit(\"套餐\"),orderGive(\"满赠\"),orderDown(\"满减\"),orderDiscount(\"满折\"),orderAddPrice(\"加价购\"),lineDiscount(\"优惠\")"
+    },
+    {
+      "name": "ProductType",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品类型编码 :-- MItem(\"商品\"),Gift(\"赠品\"),Suit(\"套餐\"), Exchange(\"换购\"),Discount(\"优惠\"),AmountBarcode(\"金额码\"),WeightBacode(\"重量码\");"
+    },
+    {
+      "name": "ProductTypeName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品类型名称: -- MItem(\"商品\"),Gift(\"赠品\"),Suit(\"套餐\"), Exchange(\"换购\"),Discount(\"优惠\"),AmountBarcode(\"金额码\"),WeightBacode(\"重量码\");"
+    },
+    {
+      "name": "PromotionMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品促销优惠金额小计"
+    },
+    {
+      "name": "ParentID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "主商品id"
+    },
+    {
+      "name": "LineNum",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "行号"
+    },
+    {
+      "name": "Integral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "积分兑换订单 使用积分"
+    },
+    {
+      "name": "IntegralMark",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否积分兑换订单: 1 - 是,0 - 否"
+    },
+    {
+      "name": "TotalIntegral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "积分兑换订单 使用积分小计"
+    },
+    {
+      "name": "BasePrice",
+      "type": "varchar(20)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品价格类型编码 :SalePrice(\"商品原售价\"),ListPrice(\"商品零售价\"),MemberPrice(\"商品会员等级价\"),CostPrice(\"商品成本价\"),PreferentialPrice(\"商品优惠价\"),LabelPrice(\"标签价\")"
+    },
+    {
+      "name": "BasePriceName",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "商品价格类型名称 :SalePrice(\"商品原售价\"),ListPrice(\"商品零售价\"),MemberPrice(\"商品会员等级价\"),CostPrice(\"商品成本价\"),PreferentialPrice(\"商品优惠价\"),LabelPrice(\"标签价\")"
+    },
+    {
+      "name": "Discount",
+      "type": "decimal(18,1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "折扣"
+    },
+    {
+      "name": "ReceiptQuantity",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "已收数量"
+    },
+    {
+      "name": "ReceiptStatus",
+      "type": "varchar(10)",
+      "nullable": true,
+      "default": "",
+      "key": null,
+      "comment": "收货状态 Y - 已收, N - 未收,B - 部分收"
+    },
+    {
+      "name": "ReceiptDate",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "收货时间"
+    },
+    {
+      "name": "IsUniqueCode",
+      "type": "int(11)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "是否唯一码商品 : 1 - 是, 0 - 否"
+    },
+    {
+      "name": "LabelMoney",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品标签金额"
+    },
+    {
+      "name": "IsBomItem",
+      "type": "int(11)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否为bom物料"
+    },
+    {
+      "name": "StaffID",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "员工ID"
+    },
+    {
+      "name": "StaffCode",
+      "type": "varchar(50)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "员工编号"
+    },
+    {
+      "name": "StaffName",
+      "type": "varchar(100)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": "员工姓名"
+    },
+    {
+      "name": "ItemUnit",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位组单位"
+    },
+    {
+      "name": "unit_group_id",
+      "type": "bigint(20)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位组标识"
+    },
+    {
+      "name": "UnitRate",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位换算率"
+    },
+    {
+      "name": "Unit",
+      "type": "varchar(50)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位"
+    },
+    {
+      "name": "IsServiceMitem",
+      "type": "tinyint(3) unsigned",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "是否为服务商品 1 - 是 ， 0 - 否"
+    },
+    {
+      "name": "service_equity_type",
+      "type": "tinyint(3)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "服务权益类型 1 -实体卡券 2-优惠券 3-会员服务 4-权益有效期  5-会员权益卡 6会员服务卡"
+    },
+    {
+      "name": "IsFixedBomItem",
+      "type": "smallint(1)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "是否为固定商品BOM 1-是，0 - 否"
+    },
+    {
+      "name": "Weighing",
+      "type": "tinyint(1)",
+      "nullable": false,
+      "default": "0",
+      "key": null,
+      "comment": "称重物料 1是 0否"
+    },
+    {
+      "name": "RebatesRewardID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "返点类型ID"
+    },
+    {
+      "name": "RebatesRewardCode",
+      "type": "varchar(100)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "返点类型"
+    },
+    {
+      "name": "RebatesRewardValue",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "返点值"
+    },
+    {
+      "name": "SearchBarcode",
+      "type": "varchar(50)",
+      "nullable": false,
+      "default": "",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "SeperateItemID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "分单原单行标识"
+    },
+    {
+      "name": "RedoubledID",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "换倍率标识"
+    },
+    {
+      "name": "RedoubledName",
+      "type": "varchar(32)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "换倍率名称"
+    },
+    {
+      "name": "RedoubledValue",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "换倍率"
+    },
+    {
+      "name": "RedoubledMoney",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "原商场销售金额"
+    },
+    {
+      "name": "group_id",
+      "type": "varchar(32)",
+      "nullable": false,
+      "default": "",
+      "key": "PRI",
+      "comment": "品牌ID，与sysgroup表关联"
+    },
+    {
+      "name": "db_key",
+      "type": "smallint(6)",
+      "nullable": true,
+      "default": "0",
+      "key": null,
+      "comment": "分库标识"
+    },
+    {
+      "name": "entity_card_pay_amount",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "实体卡券支付金额"
+    },
+    {
+      "name": "ItemQuantity",
+      "type": "decimal(18,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "单位商品数量"
+    },
+    {
+      "name": "createdate",
+      "type": "datetime",
+      "nullable": true,
+      "default": "CURRENT_TIMESTAMP",
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "order_coupon_amount",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单平摊下来的优惠券金额"
+    },
+    {
+      "name": "product_coupon_amount",
+      "type": "decimal(18,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "商品优惠券金额"
+    },
+    {
+      "name": "entity_card_discount",
+      "type": "decimal(8,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "实体卡优惠"
+    },
+    {
+      "name": "refund_apply_quantity",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "退货申请数量(基础数量)"
+    },
+    {
+      "name": "pick_quantity",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": "0.0000",
+      "key": null,
+      "comment": "已拣配数量"
+    },
+    {
+      "name": "doc_cost_price",
+      "type": "decimal(19,4)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "档案成本价"
+    },
+    {
+      "name": "after_integral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "核销/提货配送之后 赠送会员积分"
+    },
+    {
+      "name": "get_integral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "核销/提货配送之后 已赠送会员积分"
+    },
+    {
+      "name": "refund_integral",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "核销/提货配送之后 退货 退会员积分"
+    },
+    {
+      "name": "order_promotion_split_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单促销平摊金额"
+    },
+    {
+      "name": "custom_discount_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "自定义折扣金额"
+    },
+    {
+      "name": "order_custom_discount_split_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单自定义折扣平摊金额"
+    },
+    {
+      "name": "order_mo_ling_split_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "订单抹零平摊金额"
+    },
+    {
+      "name": "already_refund_coupon_amount",
+      "type": "decimal(19,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "已退款的总优惠券分摊金额"
+    },
+    {
+      "name": "already_delivery_coupon_amount",
+      "type": "decimal(16,2)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": "已提货的总优惠券分摊金额"
+    },
+    {
+      "name": "mitem_type",
+      "type": "varchar(8)",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    },
+    {
+      "name": "sys_change_date",
+      "type": "datetime",
+      "nullable": true,
+      "default": null,
+      "key": null,
+      "comment": null
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "ID",
+        "group_id"
+      ]
+    },
+    {
+      "name": "idx_orderid_group_id",
+      "unique": false,
+      "columns": [
+        "OrderID",
+        "group_id"
+      ]
+    }
+  ]
+}
